@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0](https://github.com/TiMO-Abod/T3/compare/v0.1.0...v0.2.0) (2026-12-17)
+
+
+### Features
+
+* **npm:** prepare scoped package with trusted publishing ([#22](https://github.com/TiMO-Abod/T3/issues/22)) ([369bec6](https://github.com/TiMO-Abod/T3/commit/369bec650021a3f5ab8a6b7600b35cf0c0caf212))
+
+
+### Bug Fixes
+
+* **license:** add LICENSES/MIT.txt for REUSE compliance ([#27](https://github.com/TiMO-Abod/T3/issues/27)) ([a879656](https://github.com/TiMO-Abod/T3/commit/a87965656a90dec33af3f36ae61819e2f1b2499c))
+* **release:** upload attestation bundles as release assets ([#26](https://github.com/TiMO-Abod/T3/issues/26)) ([9e2cf31](https://github.com/TiMO-Abod/T3/commit/9e2cf31564bdcc5f41c7ffd6b559c0d23fa9e62f))
+
 ## 0.1.0 (2026-12-17)
 
 
