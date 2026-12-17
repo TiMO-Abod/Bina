@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `LICENSES/MIT.txt` added for full REUSE v3.3 compliance.
 - Release workflow uploads the Sigstore attestation bundles (`.intoto.jsonl`)
   alongside release assets so OpenSSF Scorecard detects signed releases.
 - `SECURITY_INSIGHTS.yml` (OpenSSF Security Insights v1.1.0) and a manual
