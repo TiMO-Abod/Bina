@@ -140,11 +140,16 @@ rewrites `CHANGELOG.md` from Conventional Commits. `package.json` is at
 and `docs` commits do not create releases.
 
 1. Merge work as usual; release-please opens or updates the release PR.
-2. The release PR passes all required checks and is squash-merged.
-3. release-please creates the `v*` tag and the GitHub release. Tags matching
+2. Sign the release commit locally before merging: release-please commits
+   through the GitHub API and they are unsigned, so `required_signatures`
+   would block the merge. Fetch the release branch, `git commit --amend
+   --no-edit` (signs with your key), then `git push --force-with-lease`. The
+   signature must belong to the same account that owns `RELEASE_PLEASE_TOKEN`.
+3. The release PR passes all required checks and is squash-merged.
+4. release-please creates the `v*` tag and the GitHub release. Tags matching
    `v*` are protected against update and deletion by the **Protect version
    tags** ruleset.
-4. `.github/workflows/release.yml` then verifies the tagged tree, builds,
+5. `.github/workflows/release.yml` then verifies the tagged tree, builds,
    generates a CycloneDX SBOM from `pnpm-lock.yaml`, attests build provenance
    and the SBOM (verify with `gh attestation verify <artifact>
    --repo TiMO-Abod/T3`), and uploads `dist-<tag>.zip` and the SBOM as release
