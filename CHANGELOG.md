@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Release workflow uploads the Sigstore attestation bundles (`.intoto.jsonl`)
+  alongside release assets so OpenSSF Scorecard detects signed releases.
 - `SECURITY_INSIGHTS.yml` (OpenSSF Security Insights v1.1.0) and a manual
   dispatch trigger for the Scorecard workflow.
 - npm publishing readiness: scoped package `@timo-abod/t3` with exports/types,
