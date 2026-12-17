@@ -33,6 +33,7 @@
     "cyclonedx",
     "dependabot",
     "gpgsign",
+    "intoto",
     "katex",
     "knip",
     "lefthook",
