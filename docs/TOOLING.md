@@ -207,7 +207,10 @@ different stage and produces a different signal.
 Dependabot is native and requires no extra app. Both ecosystems set
 `cooldown.default-days: 7` so version-update PRs wait a week after a release
 (matching the 7-day `minimumReleaseAge` policy; the GitHub default is 3 days).
-Security updates ignore cooldown. Patch/minor PRs are squash auto-merged
+Security updates are disabled on purpose — the only current advisory (katex)
+cannot be resolved in range and Dependabot would fail its run weekly; `pnpm
+audit`, OSV-Scanner and Dependency Review cover that space (re-enable when
+`micromark-extension-math` widens its range). Patch/minor PRs are squash auto-merged
 after the required checks (`.github/workflows/dependabot-auto-merge.yml`);
 grouped updates and majors stay manual. `katex` is ignored because its
 advisory fix is not resolvable in range (covered by `pnpm audit`). If its

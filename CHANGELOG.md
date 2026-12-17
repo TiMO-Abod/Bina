@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependabot security updates disabled on purpose; advisories are covered by
+  `pnpm audit` (high+), OSV-Scanner and Dependency Review. Re-enable when
+  `micromark-extension-math` widens its `katex` range.
 - Dependabot ignores `katex`: the advisory fix is not resolvable in range
   and covered by `pnpm audit`.
 - `minimumReleaseAge` raised from 3 to 7 days to match the Dependabot

@@ -23,8 +23,10 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 - Secret scanning and push protection enabled (validity checks and
   non-provider/generic patterns require GitHub Secret Protection and are not
   available on this plan)
-- Dependabot alerts and Dependabot security updates enabled; weekly grouped
-  updates for npm and GitHub Actions with a 7-day cooldown
+- Dependabot alerts enabled; weekly grouped **version** updates for npm and
+  GitHub Actions with a 7-day cooldown. Security updates are intentionally
+  disabled: `pnpm audit` (high+), OSV-Scanner (schedule + PR diff) and
+  Dependency Review provide that coverage
 - CodeQL default setup with the extended query suite for JavaScript/TypeScript
   and Actions; OSV-Scanner scans `pnpm-lock.yaml` on a schedule and on PRs
 - Dependency Review on every pull request (high/critical vulnerabilities and a
