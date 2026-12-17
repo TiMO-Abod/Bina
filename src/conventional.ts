@@ -1,4 +1,4 @@
-const CONVENTIONAL_TYPES = [
+export const CONVENTIONAL_TYPES = [
   "build",
   "chore",
   "ci",

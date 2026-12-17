@@ -60,6 +60,7 @@ pnpm run audit      # high/critical advisory gate
 │  ├─ workflows/release-please.yml  # Automated release PRs
 │  ├─ workflows/release.yml         # Verify + build + SBOM + attestations
 │  ├─ workflows/dependabot-auto-merge.yml
+│  ├─ workflows/osv-scanner.yml     # OSV.dev advisory scans (schedule + PR)
 │  ├─ ISSUE_TEMPLATE/               # Issue forms
 │  ├─ dependabot.yml                # Weekly npm + Actions updates
 │  ├─ CODEOWNERS
@@ -72,6 +73,7 @@ pnpm run audit      # high/critical advisory gate
 ├─ src/                             # Application source + tests
 ├─ .release-please-config.json      # Release PR configuration
 ├─ .markdownlint-cli2.yaml          # Markdown lint rules
+├─ osv-scanner.toml                 # OSV-Scanner advisory ignores
 ├─ biome.json                       # Linter, formatter, assist
 ├─ cspell.json                      # Spellcheck words and ignores
 ├─ knip.json                        # Unused-code configuration
@@ -88,13 +90,14 @@ pnpm run audit      # high/critical advisory gate
   `audit.level: high`. CI installs with a frozen lockfile requirement.
 - **Biome 2**: recommended rules plus `test` and `types` domains, EditorConfig
   support, organize imports, and GitHub annotations in CI.
-- **Tests**: Node's built-in runner with 100% coverage thresholds; **Knip**
+- **Tests**: Node's built-in runner with 100% coverage thresholds and
+  fast-check property tests; **Knip**
   catches unused files, exports and dependencies; **Lefthook** enforces checks
   locally.
 - **Docs**: markdownlint and cspell gate the documentation; lychee checks
   links weekly. Decisions are recorded as ADRs under [docs/adr](docs/adr/).
 - **CI**: SHA-pinned actions, minimal token permissions, `actionlint`, `zizmor`,
-  Dependency Review, CodeQL, OpenSSF Scorecard and Dependabot.
+  Dependency Review, CodeQL, OSV-Scanner, OpenSSF Scorecard and Dependabot.
 - **Releases**: release-please automation with attested artifacts (build
   provenance + CycloneDX SBOM) on every published release.
 - **Repository**: squash-only merges, linear history, required checks, CodeQL

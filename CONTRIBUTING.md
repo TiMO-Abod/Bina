@@ -49,7 +49,8 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
 - Pin GitHub Actions to a full commit SHA (enforced by the repository setting)
   and keep `permissions` minimal. Pass untrusted values through `env`.
 - Tests use the built-in `node:test` runner and `node:assert/strict`; no test
-  framework is required. Coverage thresholds are 100% for lines, branches and
+  framework is required. Parsers get fast-check property tests
+  (`*.property.test.ts`). Coverage thresholds are 100% for lines, branches and
   functions.
 - Commits and tags must be SSH-signed. Generate a dedicated signing key
   (`ssh-keygen -t ed25519 -f ~/.ssh/<signing-key>`), add its public key to
