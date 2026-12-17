@@ -41,8 +41,9 @@ the same pull request.
   signed commits required, and code scanning merge protection (CodeQL blocks
   error-level alerts and security alerts of high/critical severity).
 - Required checks on `main`:
-  - `Node / TypeScript` (Biome, typecheck, docs lint + spellcheck, Knip,
-    coverage, build, audit, PR title)
+  - `Node / TypeScript (24)` and `Node / TypeScript (26)` — the full gate
+    (Biome, typecheck, docs lint + spellcheck, Knip, coverage, build, audit,
+    PR title) on both Node LTS and current
   - `Actions / actionlint`
   - `Actions / zizmor`
   - `Security / Dependency review`
