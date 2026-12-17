@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Release verification instructions (`gh attestation verify`), secrets
+  policy, threat model, VEX statement for the katex advisory, and
+  collaborator-escalation policy (OpenSSF Baseline L3 evidence).
 - Governance and contribution-authorization docs: `docs/GOVERNANCE.md`,
   DCO sign-off requirement in CONTRIBUTING.md.
 - OpenSSF Best Practices badge (project 18318).

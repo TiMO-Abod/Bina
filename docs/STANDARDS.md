@@ -101,7 +101,10 @@ the same pull request.
   `micromark-extension-math` widens its `katex` range.
 - `osv-scanner.toml` ignores the katex advisory (GHSA-238p-pmpm-9mq7) and
   `dependabot.yml` ignores it too as belt-and-braces; any other ignore entry
-  needs the same documented rationale.
+  needs the same documented rationale. That ignore statement acts as the
+  project's VEX record: it asserts the component advisory does not affect the
+  project (dev-only, unresolvable in range) and ships alongside the CycloneDX
+  SBOM in every release.
 - Dependabot patch/minor PRs are squash auto-merged once every required check
   passes (`.github/workflows/dependabot-auto-merge.yml`); grouped updates and
   major bumps stay manual. Renovate is a supported alternative if pnpm catalog support in
@@ -129,6 +132,12 @@ the same pull request.
 - Do not add a new third-party action without checking its maintenance,
   permissions and SHA-pinned release. Prefer official `actions/*` and
   well-maintained tools.
+- **Secrets policy**: no long-lived credentials in workflows. The only
+  non-`GITHUB_TOKEN` secret is `RELEASE_PLEASE_TOKEN`, a fine-grained PAT
+  limited to this repository (Contents read/write + Pull requests
+  read/write); it is stored only as a repository secret, used by a single
+  SHA-pinned action, and must be rotated whenever its scope changes or at
+  least annually. Tokens are never printed or echoed into logs.
 
 ## Releases
 
@@ -160,6 +169,12 @@ its tags through the GitHub API. `0.y.z` versions may change behavior between
 minor releases; document breaking changes under **Changed** or **Removed** in
 the changelog.
 
+**Support scope and end-of-life**: only the latest commit on `main` receives
+security fixes (see [SECURITY.md](../SECURITY.md)). A release is supported
+until the next release is published, at which point it is superseded and no
+longer receives fixes; `0.y.z` releases carry no backward-compatibility
+guarantee.
+
 ## Architecture decisions
 
 Recorded in [docs/adr/](adr/) using the template in
@@ -167,6 +182,23 @@ Recorded in [docs/adr/](adr/) using the template in
 package manager (0001), Biome (0002), the test runner (0003), the commit
 parser (0004), Dependabot (0005), CodeQL default setup (0006) and signed
 release automation (0007) and signed commits (0008).
+
+## Threat model
+
+- **Assets**: source code and history, release artifacts and attestations,
+  workflow identities, and the maintainer's GitHub account.
+- **Actors**: the maintainer (full admin), GitHub (platform, signs squash
+  commits and attests artifacts), bots (release-please with a scoped PAT,
+  Dependabot, CodeQL/Scorecard), and anonymous readers/reporters.
+- **Trust boundaries**: everything outside the repo's required checks — pull
+  request content, dependency trees, third-party actions — is untrusted and
+  gated by rulesets, required checks, SHA pinning, least-privilege tokens and
+  supply-chain policies documented above.
+- **Mitigations mapping**: tampered commits → signed commits + linear
+  history; malicious dependency → catalog release-age/trust/build policies +
+  audit + OSV; workflow injection → env-scoped untrusted values + zizmor +
+  actionlint; leaked secret → secret scanning + push protection; tampered
+  release → Sigstore attestations + protected `v*` tags.
 
 ## Review and maintenance
 
