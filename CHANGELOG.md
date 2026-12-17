@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   check, and Lefthook markdownlint for staged Markdown.
 - Architecture decision records under `docs/adr/`.
 - SSH-signed commits and tags enforced by `required_signatures`.
+- release-please runs with a dedicated minimal-scope `RELEASE_PLEASE_TOKEN`
+  secret so release PRs trigger the required checks (GITHUB_TOKEN-created PRs
+  do not trigger workflows).
 - Release automation: release-please release PRs plus an artifact workflow
   that verifies, builds, and attests build provenance and a CycloneDX SBOM on
   published releases.
