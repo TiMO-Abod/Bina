@@ -59,6 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Biome no longer formats `CHANGELOG.md` (release-please owns its style;
+  markdownlint still covers it).
 - Biome accessibility finding in `assets/icon.svg` (`<title>` for the icon).
 
 ### Security
