@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node / TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect project
+        id: detect
+        shell: bash
+        run: |
+          if [ -f package.json ]; then
+            echo "has_pkg=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pkg=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No package.json yet - skipping Node/TypeScript checks."
+          fi
+
+      - name: Setup Node.js
+        if: steps.detect.outputs.has_pkg == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        if: steps.detect.outputs.has_pkg == 'true'
+        shell: bash
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            echo "PM=pnpm" >> "$GITHUB_ENV"
+            if command -v corepack >/dev/null 2>&1; then corepack enable; else npm install -g pnpm; fi
+            pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            echo "PM=yarn" >> "$GITHUB_ENV"
+            if command -v corepack >/dev/null 2>&1; then corepack enable; else npm install -g yarn; fi
+            yarn install --immutable
+          elif [ -f package-lock.json ]; then
+            echo "PM=npm" >> "$GITHUB_ENV"
+            npm ci
+          else
+            echo "PM=npm" >> "$GITHUB_ENV"
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Lint
+        if: steps.detect.outputs.has_pkg == 'true'
+        shell: bash
+        run: |
+          if node -e "const s=require('./package.json').scripts||{};process.exit(s.lint?0:1)"; then
+            "$PM" run lint
+          else
+            echo "::notice::No lint script - skipping."
+          fi
+
+      - name: Test
+        if: steps.detect.outputs.has_pkg == 'true'
+        shell: bash
+        run: |
+          if node -e "const s=require('./package.json').scripts||{};process.exit(s.test?0:1)"; then
+            "$PM" run test
+          else
+            echo "::notice::No test script - skipping."
+          fi
+
+      - name: Build
+        if: steps.detect.outputs.has_pkg == 'true'
+        shell: bash
+        run: |
+          if node -e "const s=require('./package.json').scripts||{};process.exit(s.build?0:1)"; then
+            "$PM" run build
+          else
+            echo "::notice::No build script - skipping."
+          fi
