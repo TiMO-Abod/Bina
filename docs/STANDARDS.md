@@ -190,5 +190,7 @@ release automation (0007) and signed commits (0008).
 - [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
 - [OSV-Scanner](https://google.github.io/osv-scanner/)
 - [fast-check](https://fast-check.dev/)
+- [OpenSSF Baseline](https://baseline.openssf.org/)
+- [DCO](https://developercertificate.org/)
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard)
 - [SLSA](https://slsa.dev/)
