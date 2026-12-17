@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.1.0 (2026-12-17)
+
+
+### Features
+
+* **test:** property-based tests and OSV scanning ([#7](https://github.com/TiMO-Abod/T3/issues/7)) ([aa86895](https://github.com/TiMO-Abod/T3/commit/aa86895685be534d59a358246fe2bd2c97b44540))
+
 ## [Unreleased]
 
 ### Added
