@@ -224,7 +224,11 @@ time.
   the Conventional Commits history, keeps an open release PR
   (`chore(release): <version>`), bumps `package.json`, rewrites
   `CHANGELOG.md`, and on merge creates the `v*` tag and GitHub release. Config
-  lives in `.release-please-config.json` + `.release-please-manifest.json`.
+  lives in `.release-please-config.json` + `.release-please-manifest.json`. It
+  runs with the dedicated `RELEASE_PLEASE_TOKEN` secret (a fine-grained PAT
+  limited to this repository with Contents read/write + Pull requests
+  read/write): PRs created with `GITHUB_TOKEN` do not trigger other workflows,
+  so the required checks would never run on release PRs.
   Alternatives rejected: semantic-release (publishes straight from `main`,
   harder to review) and Changesets (per-PR authoring overhead for one
   package).
