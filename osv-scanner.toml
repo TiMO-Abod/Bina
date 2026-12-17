@@ -1,0 +1,7 @@
+# OSV-Scanner configuration (https://google.github.io/osv-scanner/configuration/).
+# The katex advisory fix (>=0.18.2) is outside micromark-extension-math's
+# supported range, so it cannot be resolved; it is low severity and dev-only
+# and is covered by `pnpm audit` (audit.level: high). See docs/STANDARDS.md.
+[[IgnoredVulns]]
+id = "GHSA-238p-pmpm-9mq7"
+ignoreReason = "Unresolvable in range via micromark-extension-math; low severity, dev-only."

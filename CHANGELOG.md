@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that verifies, builds, and attests build provenance and a CycloneDX SBOM on
   published releases.
 - Dependabot patch/minor auto-merge policy after all required checks.
+- Property-based tests for the Conventional Commits parser with fast-check.
+- OSV-Scanner: scheduled full scan with code scanning upload and a PR-mode
+  diff scan; `osv-scanner.toml` documents the one ignored advisory.
 - VS Code recommendations for Biome, EditorConfig, markdownlint, cspell,
   GitHub Actions and YAML.
 

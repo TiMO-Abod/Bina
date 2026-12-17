@@ -58,6 +58,8 @@ the same pull request.
   Node's built-in test runner.
 - Coverage must stay at **100%** for lines, branches and functions. Avoid
   unreachable defensive branches; the CI command fails below the thresholds.
+- Parsers and other pure logic get **property-based tests** with fast-check
+  (`src/*.property.test.ts`); example-based tests cover the rest.
 - Strict TypeScript flags are enabled in `tsconfig.json`, including
   `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
   `erasableSyntaxOnly`, `verbatimModuleSyntax` and `allowImportingTsExtensions`.
@@ -99,7 +101,9 @@ the same pull request.
 - Dependabot ignores `katex`: its advisory fix (>=0.18.2) is outside
   `micromark-extension-math`'s range, so the security update is not possible
   and Dependabot would fail its run weekly. The advisory is low severity and
-  dev-only; `pnpm audit` covers it until the upstream range changes. Renovate is a supported alternative if pnpm catalog support in
+  dev-only; `pnpm audit` covers it until the upstream range changes.
+  `osv-scanner.toml` ignores the same advisory (GHSA-238p-pmpm-9mq7) for the
+  same reason; any other ignore entry needs the same documented rationale. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
 
 ## GitHub Actions security
@@ -178,5 +182,7 @@ release automation (0007) and signed commits (0008).
 - [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - [Dependency Review](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review)
 - [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
+- [OSV-Scanner](https://google.github.io/osv-scanner/)
+- [fast-check](https://fast-check.dev/)
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard)
 - [SLSA](https://slsa.dev/)

@@ -14,6 +14,7 @@ document: update it when the toolchain changes.
 | Language        | TypeScript 7.0.2                                                                      | Native compiler, strict flags, declaration output                                             |
 | Runtime / tests | Node.js 26 (CI), `>=24`                                                               | Type stripping and `node:test` with built-in coverage thresholds                              |
 | Unused code     | Knip 6.55.0                                                                           | Finds unused files, exports and dependencies in one pass                                      |
+| Property tests  | fast-check 4.11.0                                                                     | Property-based tests for parsers on top of `node:test`                                        |
 | Local hooks     | Lefthook 2.3.2                                                                        | Fast, parallel Git hooks; no JavaScript runtime required                                      |
 | CI              | GitHub Actions + `pnpm/setup`                                                         | SHA-pinned actions, frozen lockfile, read-only token, pnpm store caching                      |
 | Security        | CodeQL, Dependency Review, zizmor, actionlint, Scorecard, Dependabot, secret scanning | Layered, mostly GitHub-native checks                                                          |
@@ -181,13 +182,21 @@ Prettier remains the choice when a project depends on niche ESLint plugins
 | Dependency Review     | New dependency vulnerabilities and license policy on PRs         | PR workflow, required         |
 | CodeQL                | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required       |
 | OpenSSF Scorecard     | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow        |
+| OSV-Scanner           | Multi-ecosystem advisory scan of `pnpm-lock.yaml`; PR diff mode  | Schedule + PR workflows       |
 | Dependabot            | Weekly npm and GitHub Actions updates, grouped, cooldown 7d      | Repository settings           |
 | Dependabot auto-merge | Squash auto-merge for patch/minor after required checks          | PR workflow                   |
 | release-please        | Release PRs, version bump, CHANGELOG, tag and release            | Push/`main` workflow          |
 | Release artifacts     | Verify + build + CycloneDX SBOM + provenance/SBOM attestations   | `release: published` workflow |
 | Secret scanning       | Leaked credentials with push protection                          | Repository settings           |
-| Secret scanning       | Leaked credentials with push protection                          | Repository settings           |
 | `pnpm audit`          | Known high/critical advisories                                   | Node job                      |
+
+**OSV-Scanner** complements `pnpm audit` with the OSV.dev database across
+ecosystems: a scheduled full scan reports findings to code scanning
+(`fail-on-vuln: false` so known unresolvable items do not fail the run), and a
+PR-mode scan fails only when a pull request introduces new vulnerabilities.
+Known unresolvable advisories are ignored in `osv-scanner.toml` with a
+documented reason. Semgrep was considered and skipped: it overlaps with the
+CodeQL coverage already enforced.
 
 `actionlint` catches syntax errors before GitHub does. `zizmor` covers the
 security class of workflow mistakes that actionlint does not. Dependency Review

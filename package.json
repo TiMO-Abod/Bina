@@ -30,6 +30,7 @@
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
     "cspell": "catalog:",
+    "fast-check": "catalog:",
     "knip": "catalog:",
     "lefthook": "catalog:",
     "markdownlint-cli2": "catalog:",
