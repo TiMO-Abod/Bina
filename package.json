@@ -1,8 +1,7 @@
 {
-  "name": "t3",
+  "name": "@timo-abod/t3",
   "version": "0.1.0",
-  "private": true,
-  "description": "T3 — TiMO-Abod workspace.",
+  "description": "T3 \u2014 TiMO-Abod workspace.",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
@@ -24,7 +23,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "pnpm run verify && pnpm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
@@ -35,5 +35,39 @@
     "lefthook": "catalog:",
     "markdownlint-cli2": "catalog:",
     "typescript": "catalog:"
+  },
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TiMO-Abod/T3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TiMO-Abod/T3/issues"
+  },
+  "homepage": "https://github.com/TiMO-Abod/T3#readme",
+  "keywords": [
+    "typescript",
+    "workspace",
+    "scaffold",
+    "pnpm",
+    "biome",
+    "node",
+    "openssf",
+    "supply-chain"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

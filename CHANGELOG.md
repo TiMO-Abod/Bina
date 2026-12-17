@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- npm publishing readiness: scoped package `@timo-abod/t3` with exports/types,
+  Trusted Publishing (OIDC provenance) job gated by `NPM_PUBLISH`, and
+  `REUSE.toml` licensing declaration.
 - Release verification instructions (`gh attestation verify`), secrets
   policy, threat model, VEX statement for the katex advisory, and
   collaborator-escalation policy (OpenSSF Baseline L3 evidence).
