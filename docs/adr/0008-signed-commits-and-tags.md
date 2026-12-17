@@ -16,7 +16,8 @@ key, register it as a signing key on the GitHub account, and set
 `gpg.format=ssh`, `user.signingkey` (pointing at the private key file;
 Windows Git silently skips signing when given the `.pub` path),
 `commit.gpgsign=true`, `tag.gpgsign=true`.
-Release tags must be signed annotated tags (`git tag -s`).
+Manually created tags must be signed annotated tags (`git tag -s`); tags
+created by release-please go through the GitHub API.
 
 ## Consequences
 

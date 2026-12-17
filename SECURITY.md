@@ -33,6 +33,10 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 - `pnpm audit` at high severity in CI
 - `actionlint` and `zizmor` required checks for GitHub Actions workflows
 - OpenSSF Scorecard workflow on `main` and weekly, publishing results
+- Releases automated by release-please; published artifacts are attested with
+  build provenance and a CycloneDX SBOM (`gh attestation verify`)
+- Dependabot patch/minor updates squash auto-merge after required checks;
+  grouped updates and majors stay manual
 - Commits and tags are SSH-signed; `main` enforces `required_signatures`
 - `main` protected by ruleset `Protect main`:
   - pull request required (no direct pushes)

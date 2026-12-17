@@ -57,9 +57,11 @@ pnpm run audit      # high/critical advisory gate
 │  ├─ workflows/dependency-review.yml
 │  ├─ workflows/scorecard.yml       # OpenSSF Scorecard (push + weekly)
 │  ├─ workflows/links.yml           # Weekly lychee link check
+│  ├─ workflows/release-please.yml  # Automated release PRs
+│  ├─ workflows/release.yml         # Verify + build + SBOM + attestations
+│  ├─ workflows/dependabot-auto-merge.yml
 │  ├─ ISSUE_TEMPLATE/               # Issue forms
 │  ├─ dependabot.yml                # Weekly npm + Actions updates
-│  ├─ release.yml                   # Generated release-note categories
 │  ├─ CODEOWNERS
 │  └─ PULL_REQUEST_TEMPLATE.md
 ├─ docs/
@@ -68,6 +70,7 @@ pnpm run audit      # high/critical advisory gate
 │  └─ adr/                          # Architecture Decision Records
 ├─ scripts/                         # Type-checked maintenance scripts
 ├─ src/                             # Application source + tests
+├─ .release-please-config.json      # Release PR configuration
 ├─ .markdownlint-cli2.yaml          # Markdown lint rules
 ├─ biome.json                       # Linter, formatter, assist
 ├─ cspell.json                      # Spellcheck words and ignores
@@ -92,9 +95,12 @@ pnpm run audit      # high/critical advisory gate
   links weekly. Decisions are recorded as ADRs under [docs/adr](docs/adr/).
 - **CI**: SHA-pinned actions, minimal token permissions, `actionlint`, `zizmor`,
   Dependency Review, CodeQL, OpenSSF Scorecard and Dependabot.
+- **Releases**: release-please automation with attested artifacts (build
+  provenance + CycloneDX SBOM) on every published release.
 - **Repository**: squash-only merges, linear history, required checks, CodeQL
-  code scanning merge protection, protected `v*` tags, secret scanning with
-  push protection, and private vulnerability reporting.
+  code scanning merge protection, required signed commits, protected `v*`
+  tags, secret scanning with push protection, and private vulnerability
+  reporting.
 
 See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale and
 comparisons, and [docs/STANDARDS.md](docs/STANDARDS.md) for the development

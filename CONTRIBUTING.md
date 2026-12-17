@@ -63,9 +63,14 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
   git config --global tag.gpgsign true
   ```
 
-  Squash-merge commits are signed automatically by GitHub.
+  Squash-merge commits are signed automatically by GitHub. If you keep email
+  privacy enabled, set `user.email` to your noreply address
+  (`<id>+<login>@users.noreply.github.com`) so signed commits verify.
 - Local Git hooks live in `lefthook.yml`; they run Biome and markdownlint on
   staged files and validate the commit message.
+- Releases are automated by release-please: merge work as usual and the
+  release PR (`chore(release): <version>`) appears; merging it publishes the
+  tag, release and attested artifacts (see docs/STANDARDS.md).
 - Keep Markdown lint-clean (`pnpm run lint:docs`) and typo-free
   (`pnpm run spellcheck`); run `pnpm run check:fix` before pushing.
 

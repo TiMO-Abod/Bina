@@ -40,3 +40,8 @@ updates:
           - "*"
     cooldown:
       default-days: 7
+    ignore:
+      # The katex advisory fix (>=0.18.2) is outside micromark-extension-math's
+      # range, so Dependabot reports security_update_not_possible and fails the
+      # run. The advisory is low severity and dev-only; `pnpm audit` covers it.
+      - dependency-name: "katex"

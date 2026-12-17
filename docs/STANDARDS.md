@@ -92,7 +92,14 @@ the same pull request.
 - Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC), groups
   updates, and applies a 7-day cooldown (`default-days: 7`) so new releases age
   before a version-update PR is opened; security updates are not delayed by
-  cooldown. Renovate is a supported alternative if pnpm catalog support in
+  cooldown.
+- Dependabot patch/minor PRs are squash auto-merged once every required check
+  passes (`.github/workflows/dependabot-auto-merge.yml`); grouped updates and
+  major bumps stay manual.
+- Dependabot ignores `katex`: its advisory fix (>=0.18.2) is outside
+  `micromark-extension-math`'s range, so the security update is not possible
+  and Dependabot would fail its run weekly. The advisory is low severity and
+  dev-only; `pnpm audit` covers it until the upstream range changes. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
 
 ## GitHub Actions security
@@ -120,20 +127,28 @@ the same pull request.
 
 ## Releases
 
-The project is unreleased until the first `v*` tag is created. The process is:
+Releases are automated by **release-please**
+(`.github/workflows/release-please.yml`): a workflow on `main` keeps an open
+release PR titled `chore(release): <version>` that bumps `package.json` and
+rewrites `CHANGELOG.md` from Conventional Commits. `package.json` is at
+`0.0.0` until the first releasable change (`feat`, `fix`, …) lands; `chore`
+and `docs` commits do not create releases.
 
-1. Update `CHANGELOG.md`: move items from `[Unreleased]` into a new version
-   section with the release date.
-2. Bump `version` in `package.json` following SemVer.
-3. Merge the release PR after all required checks pass.
-4. Create an annotated tag on `main`: `git tag -a v0.1.0 -m "v0.1.0"` and push
-   it. Tags matching `v*` are protected against update and deletion by the
-   **Protect version tags** ruleset.
-5. Create the GitHub release from the tag; generated release notes are grouped
-   by `.github/release.yml`.
+1. Merge work as usual; release-please opens or updates the release PR.
+2. The release PR passes all required checks and is squash-merged.
+3. release-please creates the `v*` tag and the GitHub release. Tags matching
+   `v*` are protected against update and deletion by the **Protect version
+   tags** ruleset.
+4. `.github/workflows/release.yml` then verifies the tagged tree, builds,
+   generates a CycloneDX SBOM from `pnpm-lock.yaml`, attests build provenance
+   and the SBOM (verify with `gh attestation verify <artifact>
+   --repo TiMO-Abod/T3`), and uploads `dist-<tag>.zip` and the SBOM as release
+   assets.
 
-`0.y.z` versions may change behavior between minor releases; document breaking
-changes under **Changed** or **Removed** in the changelog.
+Manually created tags must be signed (`git tag -s`); release-please creates
+its tags through the GitHub API. `0.y.z` versions may change behavior between
+minor releases; document breaking changes under **Changed** or **Removed** in
+the changelog.
 
 ## Architecture decisions
 
@@ -141,7 +156,7 @@ Recorded in [docs/adr/](adr/) using the template in
 [docs/adr/0000-template.md](adr/0000-template.md). Accepted records cover the
 package manager (0001), Biome (0002), the test runner (0003), the commit
 parser (0004), Dependabot (0005), CodeQL default setup (0006) and signed
-commits (0008); release automation (0007) is proposed.
+release automation (0007) and signed commits (0008).
 
 ## Review and maintenance
 
