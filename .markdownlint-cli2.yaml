@@ -7,3 +7,4 @@ config:
 globs:
   - "**/*.md"
   - "!node_modules/**"
+  - "!CHANGELOG.md"
