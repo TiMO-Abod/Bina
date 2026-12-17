@@ -1,20 +1,26 @@
 # Tooling guide
 
-This document records why T3 uses **pnpm 12**, **Biome 2**, **TypeScript 7** and
-**Node.js 26**, which features are enabled in this repository, and how the
-alternatives compare. It is a living document: update it when the toolchain
-changes.
+This document records why T3 uses **pnpm 12**, **Biome 2**, **TypeScript 7**,
+**Node.js 26** and a small set of GitHub-native security tools, which features
+are enabled in this repository, and how the alternatives compare. It is a living
+document: update it when the toolchain changes.
 
 ## At a glance
 
-| Area            | Choice                                               | Selected because                                                                           |
-| --------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Package manager | pnpm 12.29.0                                         | Content-addressable store, strict `node_modules`, catalogs, built-in supply-chain policies |
-| Lint + format   | Biome 2.6.11                                         | One fast Rust binary for linting, formatting and import sorting; single `biome.json`       |
-| Language        | TypeScript 7.0.2                                     | Native compiler (`tsc`), strict flags, emits declarations                                  |
-| Runtime / tests | Node.js 26 (CI), `>=24`                              | Built-in TypeScript type stripping and `node:test` runner — no test framework required     |
-| CI              | GitHub Actions + `pnpm/setup`                        | SHA-pinned actions, read-only token, pnpm store caching                                    |
-| Security        | CodeQL, Dependabot, secret scanning, push protection | Enabled at the repository level and wired into required status checks                      |
+| Area            | Choice                                                                                | Selected because                                                                              |
+| --------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Package manager | pnpm 12.29.0                                                                          | Rust rewrite, content-addressable store, strict `node_modules`, catalogs, supply-chain policy |
+| Lint + format   | Biome 2.6.11                                                                          | One fast binary for linting, formatting, import sorting and assist actions                    |
+| Language        | TypeScript 7.0.2                                                                      | Native compiler, strict flags, declaration output                                             |
+| Runtime / tests | Node.js 26 (CI), `>=24`                                                               | Type stripping and `node:test` with built-in coverage thresholds                              |
+| Unused code     | Knip 6.56.0                                                                           | Finds unused files, exports and dependencies in one pass                                      |
+| Local hooks     | Lefthook 2.3.3                                                                        | Fast, parallel Git hooks; no JavaScript runtime required                                      |
+| CI              | GitHub Actions + `pnpm/setup`                                                         | SHA-pinned actions, frozen lockfile, read-only token, pnpm store caching                      |
+| Security        | CodeQL, Dependency Review, zizmor, actionlint, Scorecard, Dependabot, secret scanning | Layered, mostly GitHub-native checks                                                          |
+
+Versions are kept in the pnpm catalog (`pnpm-workspace.yaml`). The three-day
+`minimumReleaseAge` policy means the newest upstream release is not always
+selected immediately; that is intentional.
 
 ## pnpm 12
 
@@ -24,42 +30,48 @@ changes.
 dependency policy:
 
 - **Workspace globs** — `apps/*` and `packages/*` are ready for future packages.
-- **Catalog** — `@biomejs/biome`, `@types/node` and `typescript` are declared once
-  in the `catalog` block. `package.json` references them as `"catalog:"`, so all
-  workspace packages share one version.
-- **`minimumReleaseAge: 4320`** — new package versions must be at least 3 days
-  old (value is in minutes) before install, giving time for malicious or broken
-  releases to be yanked.
+- **Catalog** — `@biomejs/biome`, `@types/node`, `knip`, `lefthook` and
+  `typescript` are declared once. Manifests use `"catalog:"`.
+- **`catalogMode: strict`** — `pnpm add` writes new dependencies into the
+  catalog automatically and refuses a version outside the catalog range.
+- **`minimumReleaseAge: 4320`** — new versions must be at least 3 days old
+  (value in minutes). `minimumReleaseAgeStrict: true` turns a missing mature
+  match into a resolution error instead of a silent fallback.
 - **`trustPolicy: no-downgrade`** — refuses packages whose trust evidence
   (provenance/attestation) is weaker than a previously trusted version.
-  `trustPolicyExclude` can whitelist specific legitimate migrations.
-- **`strictDepBuilds: true`** — install fails when a dependency has build
-  scripts that are not approved in `onlyBuiltDependencies`.
+  `trustPolicyExclude` can whitelist a specific legitimate migration.
+- **`strictDepBuilds: true` + `allowBuilds`** — install fails when a dependency
+  has build scripts that are not explicitly approved. Lefthook is approved
+  because its postinstall installs the platform binary.
 - **`blockExoticSubdeps: true`** — prevents transitive dependencies from pulling
   in exotic sources (git URLs, tarballs) outside the registry.
+- **`audit.level: high`** — `pnpm audit` fails on high or critical advisories.
 
-Additional workspace defaults:
+Additional defaults:
 
-- `package.json` pins the package manager with `"packageManager": "pnpm@12.29.0"`.
-  pnpm downloads and uses that exact version automatically, so contributors and
-  CI never depend on a globally installed pnpm.
-- `pnpm-lock.yaml` (lockfile v9) is committed.
-- Re-running `pnpm install` updates the lockfile; use `pnpm install --frozen-lockfile`
-  in scripts or CI when you want a strict check.
+- `package.json` pins `"packageManager": "pnpm@12.29.0"`; pnpm installs and uses
+  that exact version, so contributors and CI do not depend on a global pnpm.
+- `pnpm-lock.yaml` (lockfile v9) is committed. CI passes
+  `require-lockfile: true` to `pnpm/setup`, which fails when the lockfile is
+  missing or out of date.
+- pnpm 12 is a Rust rewrite of pnpm 11 with the same commands, flags, settings
+  and lockfile format, apart from documented edge cases (project-aware global
+  bins, Git resolution, `engineStrict` in optional subtrees, and explicit
+  `--frozen-lockfile` values).
 
 ### Why pnpm over alternatives
 
-| Feature             | pnpm 12                                                                     | npm 11                        | Yarn Berry 4                                   | Bun 1.4                               |
-| ------------------- | --------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------- | ------------------------------------- |
-| Install layout      | Symlinked, strict `node_modules`                                            | Flat, hoisted `node_modules`  | Plug'n'Play or `node_modules`                  | Flat, isolated installs               |
-| Disk usage          | Content-addressable store, hard links                                       | Duplicated per project        | Global cache                                   | Global cache                          |
-| Workspace catalogs  | Built in (`catalog:`)                                                       | Limited (`overrides` only)    | Yes (`catalog:`)                               | Yes (`catalog:`)                      |
-| Supply-chain policy | `minimumReleaseAge`, `trustPolicy`, `strictDepBuilds`, `blockExoticSubdeps` | `ignore-scripts` + audit only | `enableScripts`, `enableTransparentWorkspaces` | `lifecycle scripts` control           |
-| Runtime bundled     | No                                                                          | No                            | No                                             | Yes (runtime + bundler + test runner) |
-| Monorepo maturity   | High                                                                        | Good                          | High                                           | Growing                               |
+| Feature             | pnpm 12                                                           | npm 11                        | Yarn Berry 4                            | Bun 1.4                             |
+| ------------------- | ----------------------------------------------------------------- | ----------------------------- | --------------------------------------- | ----------------------------------- |
+| Install layout      | Symlinked, strict `node_modules`                                  | Flat, hoisted `node_modules`  | Plug'n'Play or `node_modules`           | Flat, isolated installs             |
+| Disk usage          | Content-addressable store, hard links                             | Duplicated per project        | Global cache                            | Global cache                        |
+| Workspace catalogs  | Built in, strict mode                                             | Limited (`overrides` only)    | Yes (`catalog:`)                        | Yes (`catalog:`)                    |
+| Supply-chain policy | Release age, trust policy, build approval, exotic-subdep blocking | `ignore-scripts` + audit only | `enableScripts`, transparent workspaces | Lifecycle-script control            |
+| Runtime bundled     | No                                                                | No                            | No                                      | Yes (runtime, bundler, test runner) |
+| Monorepo maturity   | High                                                              | Good                          | High                                    | Growing                             |
 
 Bun is attractive as an all-in-one runtime, but Node.js remains the deployment
-target, and pnpm's workspace settings give finer-grained supply-chain control
+target and pnpm's workspace settings give finer-grained supply-chain control
 without switching runtimes. Yarn Berry is close, especially with Plug'n'Play,
 but pnpm's defaults and documentation fit a Node-first workspace better. npm
 works but lacks catalogs and the same policy surface.
@@ -70,7 +82,8 @@ CI uses `pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1` (v3.2.0), which:
 
 - reads the pnpm version from `package.json` (`packageManager`),
 - installs the requested Node.js runtime (`runtime: node@26`),
-- installs dependencies and restores the pnpm store cache (`cache: true`).
+- installs dependencies, restores the pnpm store cache (`cache: true`) and
+  requires the committed lockfile (`require-lockfile: true`).
 
 No separate `actions/setup-node` step is needed. Every action is pinned to a
 full commit SHA, matching the repository's `sha_pinning_required` setting.
@@ -80,26 +93,31 @@ full commit SHA, matching the repository's `sha_pinning_required` setting.
 `biome.json` configures one tool for formatting, linting and import
 organization:
 
-- `formatter`: spaces, indent width 2, line width 100, LF line endings.
-- `linter`: `preset: "recommended"` rules enabled.
+- `formatter`: spaces, indent width 2, line width 100, LF line endings, and
+  `useEditorconfig: true` so EditorConfig files are respected.
+- `linter`: `preset: "recommended"` plus the `test` and `types` rule domains.
+  `test` adds test-focused rules; `types` enables type-aware rules such as
+  floating-promise detection.
 - `assist.actions.source.organizeImports: "on"` — import order is normalized by
   `biome check --write`.
-- `vcs`: Git-aware, respects `.gitignore` (and `defaultBranch: "main"` for
-  change detection in editors).
+- `vcs`: Git-aware, respects `.gitignore`, default branch `main`.
 - `files.ignoreUnknown: true` — unknown file types are ignored instead of
   failing.
 - JavaScript style: double quotes, semicolons as needed, trailing commas, arrow
   parentheses always.
+- CI uses `biome check --reporter=github`, which turns diagnostics into GitHub
+  annotations.
 
 ### Scripts
 
-| Script                  | Command                  |
-| ----------------------- | ------------------------ |
-| `pnpm run check`        | `biome check .`          |
-| `pnpm run check:fix`    | `biome check --write .`  |
-| `pnpm run lint`         | `biome lint .`           |
-| `pnpm run format`       | `biome format --write .` |
-| `pnpm run format:check` | `biome format .`         |
+| Script                  | Command                           |
+| ----------------------- | --------------------------------- |
+| `pnpm run check`        | `biome check .`                   |
+| `pnpm run check:ci`     | `biome check --reporter=github .` |
+| `pnpm run check:fix`    | `biome check --write .`           |
+| `pnpm run lint`         | `biome lint .`                    |
+| `pnpm run format`       | `biome format --write .`          |
+| `pnpm run format:check` | `biome format .`                  |
 
 ### Why Biome over alternatives
 
@@ -121,38 +139,73 @@ Prettier remains the choice when a project depends on niche ESLint plugins
 - `tsconfig.json` enables strict mode plus `noUncheckedIndexedAccess`,
   `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`,
   `verbatimModuleSyntax`, `erasableSyntaxOnly` and `allowImportingTsExtensions`.
+  `scripts/` is type-checked too.
 - `tsconfig.build.json` emits JavaScript plus declarations and source maps to
-  `dist/`.
+  `dist/`; tests and scripts are excluded from the build.
 - `node --test` discovers `*.test.ts` files directly through Node 26 type
   stripping, using `node:assert/strict` — no Vitest/Jest dependency.
-- Node `>=24` is the minimum engine; CI runs Node 26.
+- `pnpm run test:coverage` adds `--experimental-test-coverage` with 90% line,
+  branch and function thresholds. Coverage currently covers `src/**/*.ts`
+  (excluding test files).
+- `.node-version` pins Node.js 26 for version managers; `engines.node` is
+  `>=24`, and CI runs Node 26.
 
-## Repository controls
+## Unused code and local hooks
 
-- Ruleset **Protect main** (`29802472`): active, no bypass actors; blocks
-  deletion and force pushes, requires a pull request (0 approving reviews so a
-  solo maintainer can merge their own PRs, stale reviews dismissed, all review
-  threads resolved) and the status checks `Node / TypeScript`,
-  `Analyze (javascript-typescript)` and `Analyze (actions)` with strict
-  up-to-date branch policy.
-- Ruleset **Protect version tags** (`29803764`): active for `v*` tags; blocks
-  deletion and update.
-- Squash-only merges (`PR_TITLE` / `PR_BODY`), delete branch on merge,
-  auto-merge and update-branch enabled.
-- Actions: read-only default `GITHUB_TOKEN`, SHA pinning required.
-- CodeQL default setup with the extended query suite.
-- Dependabot: weekly version updates for npm and GitHub Actions, grouped.
-- Secret scanning, push protection, Dependabot alerts, Dependabot security
-  updates, private vulnerability reporting and Discussions enabled.
+- **Knip** (`pnpm run check:unused`) reports unused files, exports, types and
+  dependencies. It replaces ad-hoc `depcheck`/`ts-prune` usage with one config
+  (`knip.json`).
+- **Lefthook** (`lefthook.yml`) runs on `pre-commit` and `commit-msg`:
+  - pre-commit runs `biome check --write --staged` and re-stages fixes;
+  - commit-msg validates the Conventional Commits header.
+  - `pnpm install` installs the hooks through the `prepare` script.
+  - Compared with Husky + lint-staged, Lefthook is a single Go binary, runs
+    jobs in parallel, and does not require Node to start.
+- Commit validation is a small, tested TypeScript module
+  (`src/conventional.ts`) used by the local hook and the CI PR-title check.
+  Commitlint remains an option when its larger rule set is needed; the custom
+  parser keeps the dependency surface minimal.
+
+## CI and repository security
+
+| Tool                | What it checks                                                  | Where                      |
+| ------------------- | --------------------------------------------------------------- | -------------------------- |
+| `Node / TypeScript` | Biome, typecheck, Knip, coverage, build, audit, PR title        | `.github/workflows/ci.yml` |
+| `actionlint`        | Workflow syntax, expressions, shell/Python snippets             | CI job, required           |
+| `zizmor`            | Workflow security: injection, permissions, credentials, pinning | CI job, required + SARIF   |
+| Dependency Review   | New dependency vulnerabilities and license policy on PRs        | PR workflow, required      |
+| CodeQL              | Code scanning with the extended query suite                     | Default setup, required    |
+| OpenSSF Scorecard   | Repository security posture; publishes results and SARIF        | Push/schedule workflow     |
+| Dependabot          | Weekly npm and GitHub Actions updates, grouped                  | Repository settings        |
+| Secret scanning     | Leaked credentials with push protection                         | Repository settings        |
+| `pnpm audit`        | Known high/critical advisories                                  | Node job                   |
+
+`actionlint` catches syntax errors before GitHub does. `zizmor` covers the
+security class of workflow mistakes that actionlint does not. Dependency Review
+and CodeQL catch vulnerable dependencies and code patterns; Scorecard grades
+the repository's overall posture. They overlap on purpose: each fails at a
+different stage and produces a different signal.
+
+Dependabot is native and requires no extra app. If its pnpm catalog support
+proves insufficient, Renovate is the alternative (it understands
+`pnpm-workspace.yaml` catalogs); do not run both at the same time.
 
 ## References
 
 - pnpm settings: <https://pnpm.io/settings>
-- pnpm continuous integration: <https://pnpm.io/continuous-integration>
+- pnpm 12 differences: <https://pnpm.io/blog/2026/08/10/whats-different-in-pnpm-12>
 - pnpm supply-chain security: <https://pnpm.io/supply-chain-security>
 - pnpm catalogs: <https://pnpm.io/catalogs>
+- pnpm continuous integration: <https://pnpm.io/continuous-integration>
 - Biome configuration: <https://biomejs.dev/reference/configuration/>
-- Biome formatter and linter: <https://biomejs.dev/guides/getting-started/>
+- Biome linter domains: <https://biomejs.dev/linter/domains/>
+- Knip: <https://knip.dev/>
+- Lefthook: <https://lefthook.dev/>
+- actionlint: <https://github.com/rhysd/actionlint>
+- zizmor: <https://docs.zizmor.sh/>
+- Dependency Review: <https://github.com/actions/dependency-review-action>
+- OpenSSF Scorecard: <https://github.com/ossf/scorecard>
+- CodeQL: <https://codeql.github.com/>
 - Node.js test runner: <https://nodejs.org/api/test.html>
 - Node.js type stripping: <https://nodejs.org/api/typescript.html>
 - GitHub rulesets: <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets>

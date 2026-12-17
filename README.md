@@ -4,76 +4,92 @@
 
 [![CI](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Created in [T3 Code](https://t3.codes).
 
 T3 is a TypeScript workspace scaffolded with **pnpm 12**, **Biome 2**, and
 **Node.js 26** (TypeScript type stripping + built-in test runner). Every change
-to `main` goes through a pull request and must pass CI.
+to `main` goes through a pull request and must pass quality, security, and
+dependency checks.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) `>=24` (CI uses Node 26)
+- [Node.js](https://nodejs.org/) `>=24` (CI and `.node-version` use Node 26)
 - [pnpm](https://pnpm.io/) `12.29.0` (pinned through `packageManager`; pnpm
-  downloads the pinned version automatically)
+  downloads the exact version automatically)
 
 ## Quick start
 
 ```bash
-pnpm install
-pnpm run check      # Biome: lint + format + organize imports
-pnpm run typecheck  # tsc --noEmit
-pnpm run test       # node --test
-pnpm run build      # tsc -p tsconfig.build.json -> dist/
+pnpm install        # installs dependencies and local Git hooks
+pnpm run verify     # Biome, typecheck, Knip, coverage, build
+pnpm run audit      # high/critical advisory gate
 ```
 
 ## Scripts
 
-| Script                  | Description                                     |
-| ----------------------- | ----------------------------------------------- |
-| `pnpm run check`        | Biome check over the repository                 |
-| `pnpm run check:fix`    | Apply safe Biome fixes                          |
-| `pnpm run lint`         | Biome linter only                               |
-| `pnpm run format`       | Format files in place                           |
-| `pnpm run format:check` | Check formatting without writing                |
-| `pnpm run typecheck`    | TypeScript check (`tsc --noEmit`)               |
-| `pnpm run test`         | Node.js built-in test runner (`.test.ts` files) |
-| `pnpm run build`        | Emit JavaScript + declarations to `dist/`       |
+| Script                   | Description                                           |
+| ------------------------ | ----------------------------------------------------- |
+| `pnpm run verify`        | Full local gate (Biome, types, Knip, coverage, build) |
+| `pnpm run check`         | Biome check over the repository                       |
+| `pnpm run check:ci`      | Biome check with GitHub annotations                   |
+| `pnpm run check:fix`     | Apply safe Biome fixes                                |
+| `pnpm run check:unused`  | Knip: unused files, exports and dependencies          |
+| `pnpm run lint`          | Biome linter only                                     |
+| `pnpm run format`        | Format files in place                                 |
+| `pnpm run format:check`  | Check formatting without writing                      |
+| `pnpm run typecheck`     | TypeScript check (`tsc --noEmit`)                     |
+| `pnpm run test`          | Node.js built-in test runner (`.test.ts` files)       |
+| `pnpm run test:coverage` | Tests with 90% line/branch/function thresholds        |
+| `pnpm run build`         | Emit JavaScript + declarations to `dist/`             |
+| `pnpm run audit`         | `pnpm audit` at high severity                         |
 
 ## Project structure
 
 ```text
 .
 ├─ .github/
-│  ├─ workflows/ci.yml      # CI: Biome, typecheck, test, build
-│  ├─ ISSUE_TEMPLATE/       # Issue forms
-│  ├─ dependabot.yml        # Weekly updates for npm + Actions
+│  ├─ workflows/ci.yml              # Biome, types, Knip, coverage, build, audit, actionlint, zizmor
+│  ├─ workflows/dependency-review.yml
+│  ├─ workflows/scorecard.yml       # OpenSSF Scorecard (push + weekly)
+│  ├─ ISSUE_TEMPLATE/               # Issue forms
+│  ├─ dependabot.yml                # Weekly npm + Actions updates
+│  ├─ release.yml                   # Generated release-note categories
 │  ├─ CODEOWNERS
 │  └─ PULL_REQUEST_TEMPLATE.md
-├─ docs/TOOLING.md          # pnpm, Biome, TypeScript research + comparisons
-├─ src/                     # Application source + tests
-├─ biome.json               # Linter, formatter, assist
-├─ pnpm-workspace.yaml      # Workspace + catalog + supply-chain policy
-├─ tsconfig.json            # Editor/typecheck config
-└─ tsconfig.build.json      # Production build config
+├─ docs/
+│  ├─ TOOLING.md                    # Tool research, features and comparisons
+│  └─ STANDARDS.md                  # Engineering and security standards
+├─ scripts/                         # Type-checked maintenance scripts
+├─ src/                             # Application source + tests
+├─ biome.json                       # Linter, formatter, assist
+├─ knip.json                        # Unused-code configuration
+├─ lefthook.yml                     # Local Git hooks
+├─ pnpm-workspace.yaml              # Workspace + catalog + supply-chain policy
+├─ tsconfig.json                    # Editor/typecheck config
+└─ tsconfig.build.json              # Production build config
 ```
 
-## Supply-chain and quality defaults
+## Quality and security defaults
 
-- `pnpm-workspace.yaml` centralizes dependency versions in a **catalog**, enforces
-  a **3-day minimum release age** (`minimumReleaseAge: 4320`), `trustPolicy:
-  no-downgrade`, `strictDepBuilds`, and `blockExoticSubdeps`.
-- `biome.json` enables the recommended rules, organize-imports on save, and
-  respects `.gitignore`.
-- CI pins every action to a full commit SHA, runs with `contents: read`, and
-  requires `Node / TypeScript` plus CodeQL (`Analyze (javascript-typescript)`,
-  `Analyze (actions)`) on `main`.
-- CodeQL (extended suite), Dependabot, secret scanning with push protection and
-  private vulnerability reporting are enabled.
+- **pnpm 12**: strict catalog mode, 3-day release age, `trustPolicy:
+  no-downgrade`, explicit build approval, exotic-subdependency blocking, and
+  `audit.level: high`. CI installs with a frozen lockfile requirement.
+- **Biome 2**: recommended rules plus `test` and `types` domains, EditorConfig
+  support, organize imports, and GitHub annotations in CI.
+- **Tests**: Node's built-in runner with coverage thresholds; **Knip** catches
+  unused files, exports and dependencies; **Lefthook** enforces checks locally.
+- **CI**: SHA-pinned actions, minimal token permissions, `actionlint`, `zizmor`,
+  Dependency Review, CodeQL, OpenSSF Scorecard and Dependabot.
+- **Repository**: squash-only merges, linear history, required checks, protected
+  `v*` tags, secret scanning with push protection, and private vulnerability
+  reporting.
 
-See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale,
-pnpm 12 / Biome 2 features, and comparison with alternatives.
+See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale and
+comparisons, and [docs/STANDARDS.md](docs/STANDARDS.md) for the development
+contract.
 
 ## Contributing
 

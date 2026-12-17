@@ -18,17 +18,33 @@ Report vulnerabilities privately through GitHub's private vulnerability reportin
 You can expect an initial acknowledgement within a few days. Please give the
 maintainer a reasonable window to release a fix before disclosing publicly.
 
-## Repository hardening already in place
+## Repository hardening in place
 
 - Secret scanning and push protection enabled
-- Dependabot alerts and Dependabot security updates enabled
-- CodeQL default setup (extended query suite) for JavaScript/TypeScript and Actions
+- Dependabot alerts and Dependabot security updates enabled; weekly grouped
+  updates for npm and GitHub Actions
+- CodeQL default setup with the extended query suite for JavaScript/TypeScript
+  and Actions
+- Dependency Review on every pull request (high/critical vulnerabilities and a
+  permissive license allowlist)
 - Private vulnerability reporting enabled
+- `pnpm audit` at high severity in CI
+- `actionlint` and `zizmor` required checks for GitHub Actions workflows
+- OpenSSF Scorecard workflow on `main` and weekly, publishing results
 - `main` protected by ruleset `Protect main`:
   - pull request required (no direct pushes)
-  - required status checks: `Node / TypeScript`, `Analyze (javascript-typescript)`, `Analyze (actions)`
+  - linear history required; squash merges only
+  - required status checks: `Node / TypeScript`, `Actions / actionlint`,
+    `Actions / zizmor`, `Security / Dependency review`,
+    `Analyze (javascript-typescript)`, `Analyze (actions)`
   - branch deletion and force pushes blocked
-- Actions: default `GITHUB_TOKEN` permissions are read-only and every action
-  must be pinned to a full commit SHA (`sha_pinning_required`)
-- pnpm supply-chain policies (`minimumReleaseAge`, `trustPolicy: no-downgrade`,
-  `blockExoticSubdeps`, `strictDepBuilds`)
+- Tags matching `v*` protected by the `Protect version tags` ruleset (no update
+  or deletion)
+- Actions: default `GITHUB_TOKEN` permissions are read-only, every action must
+  be pinned to a full commit SHA (`sha_pinning_required`), and workflows use
+  `permissions: {}` at the top level with per-job grants
+- pnpm supply-chain policies (`minimumReleaseAge` with strict mode,
+  `trustPolicy: no-downgrade`, `blockExoticSubdeps`, `strictDepBuilds`, explicit
+  `allowBuilds`, `audit.level: high`)
+- Coverage, type checking, Knip unused-code detection and the production build
+  run in the required `Node / TypeScript` check

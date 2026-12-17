@@ -1,0 +1,145 @@
+# Engineering standards
+
+This document is the contract for how T3 is developed, reviewed, secured and
+released. It complements [docs/TOOLING.md](TOOLING.md), which records the
+tooling research and comparisons. When a standard changes, update this file in
+the same pull request.
+
+## Summary
+
+| Area            | Standard                                                    | Enforced by                                    |
+| --------------- | ----------------------------------------------------------- | ---------------------------------------------- |
+| Commits         | Conventional Commits 1.0.0                                  | `lefthook` commit-msg hook + CI PR-title check |
+| Versioning      | Semantic Versioning 2.0.0                                   | release checklist + protected `v*` tags        |
+| Changelog       | Keep a Changelog 1.1.0                                      | `CHANGELOG.md` review in release PRs           |
+| Code style      | Biome 2 (formatter, linter, organize imports)               | `pnpm run check` / `check:ci` in CI            |
+| Type safety     | TypeScript strict + extra strictness flags                  | `pnpm run typecheck`                           |
+| Tests           | `node:test`, 90% line/branch/function coverage              | `pnpm run test:coverage`                       |
+| Dead code       | Knip for unused files, exports and dependencies             | `pnpm run check:unused`                        |
+| Dependencies    | pnpm 12 catalog, release-age and trust policies, audit high | `pnpm-workspace.yaml` + `pnpm run audit`       |
+| Workflows       | SHA-pinned actions, least privilege, static analysis        | `actionlint`, `zizmor`, repository settings    |
+| Vulnerabilities | CodeQL, Dependency Review, Dependabot, secret scanning      | GitHub + CI required checks                    |
+| Releases        | `vMAJOR.MINOR.PATCH` tag from protected `main`              | tag ruleset + release notes                    |
+
+## Commits and pull requests
+
+- **Conventional Commits 1.0.0** headers: `<type>(<scope>)!: <description>`.
+  Allowed types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`,
+  `refactor`, `revert`, `style`, `test`. Scope is optional and lowercase.
+- The PR title is validated in CI because squash merging uses
+  `squash_merge_commit_title=PR_TITLE`. The local `commit-msg` hook validates
+  commit messages with the same parser (`src/conventional.ts`).
+- Keep PRs focused and small. Describe the behavior change, verification and
+  trade-offs in the PR template.
+- `main` is protected by the **Protect main** ruleset: no direct pushes, no
+  force pushes or deletion, linear history required, and squash merges only.
+- Required checks on `main`:
+  - `Node / TypeScript` (Biome, typecheck, Knip, coverage, build, audit, PR
+    title)
+  - `Actions / actionlint`
+  - `Actions / zizmor`
+  - `Security / Dependency review`
+  - `Analyze (javascript-typescript)` and `Analyze (actions)` (CodeQL)
+- A pull request may be merged with zero approving reviews because the
+  maintainer cannot approve their own PR; stale approvals are dismissed on new
+  pushes and all review threads must be resolved. Auto-merge is available once
+  checks pass.
+
+## Code and tests
+
+- Runtime source lives in `src/`; tests are `src/**/*.test.ts` and run with
+  Node's built-in test runner.
+- Coverage must stay at or above **90%** for lines, branches and functions.
+  The CI command fails below the thresholds.
+- Strict TypeScript flags are enabled in `tsconfig.json`, including
+  `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+  `erasableSyntaxOnly`, `verbatimModuleSyntax` and `allowImportingTsExtensions`.
+- Biome is the only formatter/linter. Do not add ESLint, Prettier or duplicate
+  formatting rules. Use `pnpm run check:fix` before pushing.
+- Keep functions small and explicit; prefer `node:` built-ins over new
+  dependencies. Add a dependency only when it replaces more code than it adds.
+- New scripts belong in `scripts/` and are type-checked; production build input
+  stays in `src/` (`tsconfig.build.json`).
+
+## Dependencies and supply chain
+
+- All versions live in the pnpm **catalog** in `pnpm-workspace.yaml`; package
+  manifests reference `"catalog:"`. `catalogMode: strict` makes `pnpm add` add
+  new dependencies to the catalog and rejects versions outside it.
+- `minimumReleaseAge: 4320` (3 days) with `minimumReleaseAgeStrict: true` blocks
+  packages published too recently. `trustPolicy: no-downgrade` rejects weaker
+  provenance than a previously trusted version. `strictDepBuilds` and
+  `blockExoticSubdeps` block unreviewed install scripts and non-registry
+  sources. Build scripts must be approved explicitly in `allowBuilds`.
+- `pnpm-lock.yaml` is committed. CI installs with `require-lockfile: true`,
+  which fails when the lockfile is missing or out of date.
+- `pnpm audit` runs in CI and fails on high or critical advisories
+  (`audit.level: high`). Ignore a specific advisory only with a reviewed
+  `audit.ignore` entry (GHSA ID) and a linked issue.
+- Dependency Review runs on every PR and fails on high/critical vulnerabilities
+  in runtime, development or unknown scopes. Licenses are restricted to a
+  permissive allowlist: `0BSD`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`,
+  `BlueOak-1.0.0`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`. Adding a dependency
+  under another license requires an explicit policy change.
+- Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC) and groups
+  updates. Renovate is a supported alternative if pnpm catalog support in
+  Dependabot is insufficient; do not run both.
+
+## GitHub Actions security
+
+- Every `uses:` reference is pinned to a full commit SHA with a version comment;
+  the repository setting `sha_pinning_required` enforces this.
+- Workflows start from `permissions: {}` and grant the minimum per job. They use
+  `persist-credentials: false`, explicit `timeout-minutes`, and a concurrency
+  group.
+- Untrusted values (for example a PR title) are passed through `env`, never
+  interpolated directly into `run` scripts.
+- `actionlint` validates workflow syntax and expressions; `zizmor` audits for
+  injection, credential persistence, excessive permissions and unpinned
+  actions. Both are required checks.
+- CodeQL default setup runs the extended query suite for JavaScript/TypeScript
+  and Actions. Secret scanning with push protection, Dependabot alerts and
+  security updates, private vulnerability reporting and OpenSSF Scorecard are
+  enabled.
+- Do not add a new third-party action without checking its maintenance,
+  permissions and SHA-pinned release. Prefer official `actions/*` and
+  well-maintained tools.
+
+## Releases
+
+The project is unreleased until the first `v*` tag is created. The process is:
+
+1. Update `CHANGELOG.md`: move items from `[Unreleased]` into a new version
+   section with the release date.
+2. Bump `version` in `package.json` following SemVer.
+3. Merge the release PR after all required checks pass.
+4. Create an annotated tag on `main`: `git tag -a v0.1.0 -m "v0.1.0"` and push
+   it. Tags matching `v*` are protected against update and deletion by the
+   **Protect version tags** ruleset.
+5. Create the GitHub release from the tag; generated release notes are grouped
+   by `.github/release.yml`.
+
+`0.y.z` versions may change behavior between minor releases; document breaking
+changes under **Changed** or **Removed** in the changelog.
+
+## Review and maintenance
+
+- Review dependency, action and tooling updates weekly. Major upgrades are
+  separate PRs with the migration notes linked.
+- Re-check this document and `docs/TOOLING.md` when a tool's major version
+  changes or a GitHub feature becomes available.
+- Security reports follow [SECURITY.md](../SECURITY.md); do not open a public
+  issue for a vulnerability.
+
+## References
+
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+- [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
+- [EditorConfig](https://editorconfig.org/)
+- [pnpm supply-chain security](https://pnpm.io/supply-chain-security)
+- [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- [Dependency Review](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review)
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard)
+- [SLSA](https://slsa.dev/)
