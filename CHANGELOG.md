@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.1.0 (2026-12-17)
+
+
+### Features
+
+* **test:** property-based tests and OSV scanning ([#7](https://github.com/TiMO-Abod/T3/issues/7)) ([aa86895](https://github.com/TiMO-Abod/T3/commit/aa86895685be534d59a358246fe2bd2c97b44540))
+
+
+### Bug Fixes
+
+* **biome:** skip CHANGELOG formatting for release-please ([#12](https://github.com/TiMO-Abod/T3/issues/12)) ([50ad18f](https://github.com/TiMO-Abod/T3/commit/50ad18f63a7d709a8e31ac0a95ded2b4fb4e1024))
+* **docs:** exclude CHANGELOG.md from markdownlint ([#14](https://github.com/TiMO-Abod/T3/issues/14)) ([65de891](https://github.com/TiMO-Abod/T3/commit/65de891f5263d5fc731402c595c2dd7478e363a0))
+
 ## [Unreleased]
 
 ### Added
