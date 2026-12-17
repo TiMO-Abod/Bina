@@ -93,17 +93,18 @@ the same pull request.
   under another license requires an explicit policy change.
 - Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC), groups
   updates, and applies a 7-day cooldown (`default-days: 7`) so new releases age
-  before a version-update PR is opened; security updates are not delayed by
-  cooldown.
+  before a version-update PR is opened.
+- Dependabot **security updates are disabled on purpose**: they cannot resolve
+  the only current advisory (katex) and would fail their run weekly. New
+  advisories are covered by `pnpm audit` (high+), OSV-Scanner (scheduled full
+  scan + PR diff scan) and Dependency Review on every PR. Re-enable them when
+  `micromark-extension-math` widens its `katex` range.
+- `osv-scanner.toml` ignores the katex advisory (GHSA-238p-pmpm-9mq7) and
+  `dependabot.yml` ignores it too as belt-and-braces; any other ignore entry
+  needs the same documented rationale.
 - Dependabot patch/minor PRs are squash auto-merged once every required check
   passes (`.github/workflows/dependabot-auto-merge.yml`); grouped updates and
-  major bumps stay manual.
-- Dependabot ignores `katex`: its advisory fix (>=0.18.2) is outside
-  `micromark-extension-math`'s range, so the security update is not possible
-  and Dependabot would fail its run weekly. The advisory is low severity and
-  dev-only; `pnpm audit` covers it until the upstream range changes.
-  `osv-scanner.toml` ignores the same advisory (GHSA-238p-pmpm-9mq7) for the
-  same reason; any other ignore entry needs the same documented rationale. Renovate is a supported alternative if pnpm catalog support in
+  major bumps stay manual. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
 
 ## GitHub Actions security

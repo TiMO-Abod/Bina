@@ -62,7 +62,7 @@ pnpm run audit      # high/critical advisory gate
 │  ├─ workflows/dependabot-auto-merge.yml
 │  ├─ workflows/osv-scanner.yml     # OSV.dev advisory scans (schedule + PR)
 │  ├─ ISSUE_TEMPLATE/               # Issue forms
-│  ├─ dependabot.yml                # Weekly npm + Actions updates
+│  ├─ dependabot.yml                # Weekly npm + Actions version updates
 │  ├─ CODEOWNERS
 │  └─ PULL_REQUEST_TEMPLATE.md
 ├─ docs/
