@@ -177,21 +177,21 @@ Prettier remains the choice when a project depends on niche ESLint plugins
 
 ## CI and repository security
 
-| Tool                  | What it checks                                                   | Where                         |
-| --------------------- | ---------------------------------------------------------------- | ----------------------------- |
-| `Node / TypeScript`   | Biome, typecheck, Knip, coverage, build, audit, PR title         | `.github/workflows/ci.yml`    |
-| `actionlint`          | Workflow syntax, expressions, shell/Python snippets              | CI job, required              |
-| `zizmor`              | Workflow security: injection, permissions, credentials, pinning  | CI job, required + SARIF      |
-| Dependency Review     | New dependency vulnerabilities and license policy on PRs         | PR workflow, required         |
-| CodeQL                | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required       |
-| OpenSSF Scorecard     | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow        |
-| OSV-Scanner           | Multi-ecosystem advisory scan of `pnpm-lock.yaml`; PR diff mode  | Schedule + PR workflows       |
-| Dependabot            | Weekly npm and GitHub Actions updates, grouped, cooldown 7d      | Repository settings           |
-| Dependabot auto-merge | Squash auto-merge for patch/minor after required checks          | PR workflow                   |
-| release-please        | Release PRs, version bump, CHANGELOG, tag and release            | Push/`main` workflow          |
-| Release artifacts     | Verify + build + CycloneDX SBOM + provenance/SBOM attestations   | `release: published` workflow |
-| Secret scanning       | Leaked credentials with push protection                          | Repository settings           |
-| `pnpm audit`          | Known high/critical advisories                                   | Node job                      |
+| Tool                              | What it checks                                                   | Where                         |
+| --------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `Node / TypeScript (24)` / `(26)` | Full gate on Node LTS and current                                | `.github/workflows/ci.yml`    |
+| `actionlint`                      | Workflow syntax, expressions, shell/Python snippets              | CI job, required              |
+| `zizmor`                          | Workflow security: injection, permissions, credentials, pinning  | CI job, required + SARIF      |
+| Dependency Review                 | New dependency vulnerabilities and license policy on PRs         | PR workflow, required         |
+| CodeQL                            | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required       |
+| OpenSSF Scorecard                 | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow        |
+| OSV-Scanner                       | Multi-ecosystem advisory scan of `pnpm-lock.yaml`; PR diff mode  | Schedule + PR workflows       |
+| Dependabot                        | Weekly npm and GitHub Actions updates, grouped, cooldown 7d      | Repository settings           |
+| Dependabot auto-merge             | Squash auto-merge for patch/minor after required checks          | PR workflow                   |
+| release-please                    | Release PRs, version bump, CHANGELOG, tag and release            | Push/`main` workflow          |
+| Release artifacts                 | Verify + build + CycloneDX SBOM + provenance/SBOM attestations   | `release: published` workflow |
+| Secret scanning                   | Leaked credentials with push protection                          | Repository settings           |
+| `pnpm audit`                      | Known high/critical advisories                                   | Node job                      |
 
 **OSV-Scanner** complements `pnpm audit` with the OSV.dev database across
 ecosystems: a scheduled full scan reports findings to code scanning
