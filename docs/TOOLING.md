@@ -107,9 +107,9 @@ organization:
 - `vcs`: Git-aware, respects `.gitignore`, default branch `main`.
 - `files.ignoreUnknown: true` — unknown file types are ignored instead of
   failing.
-- A formatter override disables Biome formatting for `CHANGELOG.md`: the file
-  is owned and styled by release-please, whose list markers and blank bullets
-  differ from Biome's Markdown style. markdownlint still lints it.
+- `CHANGELOG.md` is excluded from Biome formatting and markdownlint: the file
+  is owned and styled by release-please (mixed `*`/`-` markers and double blank
+  lines are its output style). cspell still checks it.
 - JavaScript style: double quotes, semicolons as needed, trailing commas, arrow
   parentheses always.
 - CI uses `biome check --reporter=github`, which turns diagnostics into GitHub
