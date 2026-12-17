@@ -83,9 +83,9 @@ pnpm run audit      # high/critical advisory gate
   unused files, exports and dependencies; **Lefthook** enforces checks locally.
 - **CI**: SHA-pinned actions, minimal token permissions, `actionlint`, `zizmor`,
   Dependency Review, CodeQL, OpenSSF Scorecard and Dependabot.
-- **Repository**: squash-only merges, linear history, required checks, protected
-  `v*` tags, secret scanning with push protection, and private vulnerability
-  reporting.
+- **Repository**: squash-only merges, linear history, required checks, CodeQL
+  code scanning merge protection, protected `v*` tags, secret scanning with
+  push protection, and private vulnerability reporting.
 
 See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale and
 comparisons, and [docs/STANDARDS.md](docs/STANDARDS.md) for the development
