@@ -175,6 +175,26 @@ until the next release is published, at which point it is superseded and no
 longer receives fixes; `0.y.z` releases carry no backward-compatibility
 guarantee.
 
+## Publishing to npm
+
+The package `@timo-abod/t3` publishes from release tags using npm **Trusted
+Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
+
+1. One-time setup on npmjs.com: open the package page for `@timo-abod/t3` and
+   configure a **Trusted Publisher** pointing at GitHub repository
+   `TiMO-Abod/T3`, workflow `release.yml`, filename `release.yml`.
+2. Set the repository variable `NPM_PUBLISH=true` (Settings → Variables →
+   Actions) to enable the `Publish / npm` job in `.github/workflows/release.yml`.
+3. Each release then publishes with `npm publish --provenance --access public`,
+   and npm records the build provenance (visible on the package page).
+
+- `dist-tags` policy: `latest` for stable releases; pre-releases (when used)
+  are published under `next` via release-please prerelease configuration.
+- Deprecations: `npm deprecate @timo-abod/t3@<version> "<reason>"` with a
+  matching entry in `CHANGELOG.md`.
+- The package payload is limited to `dist/` (declarations + JS); tests,
+  scripts and docs stay out of the tarball.
+
 ## Architecture decisions
 
 Recorded in [docs/adr/](adr/) using the template in

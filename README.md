@@ -15,6 +15,16 @@ T3 is a TypeScript workspace scaffolded with **pnpm 12**, **Biome 2**, and
 to `main` goes through a pull request and must pass quality, security, and
 dependency checks.
 
+## Install as a package (after publishing)
+
+```bash
+npm install @timo-abod/t3
+```
+
+Publishing uses npm **Trusted Publishing** (OIDC provenance, no long-lived
+tokens) and is gated by the `NPM_PUBLISH` repository variable; see
+[docs/STANDARDS.md](docs/STANDARDS.md).
+
 ## Requirements
 
 - [Node.js](https://nodejs.org/) `>=24` (CI and `.node-version` use Node 26)
