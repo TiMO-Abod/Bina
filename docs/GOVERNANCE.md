@@ -9,6 +9,11 @@
 There are no other collaborators with write access and no bypass actors on any
 ruleset.
 
+Policy: new collaborators always start with the lowest available permissions;
+escalated permissions are granted only after an explicit review of the
+contributor's history and motivations by the maintainer, and are recorded in
+this document.
+
 ## Responsibilities
 
 - Review and merge changes: only through pull requests that pass all required

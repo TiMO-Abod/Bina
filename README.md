@@ -106,6 +106,19 @@ pnpm run audit      # high/critical advisory gate
   tags, secret scanning with push protection, and private vulnerability
   reporting.
 
+### Verify a release
+
+Release assets are attested. Verify integrity and identity from a machine with
+the `gh` CLI:
+
+```bash
+gh attestation verify dist-<tag>.zip --repo TiMO-Abod/T3
+```
+
+A passing check confirms the asset was built by this repository's release
+workflow (the attestation embeds the workflow and the source digest, matching
+the published SBOM `sbom.cdx.json`).
+
 See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale and
 comparisons, and [docs/STANDARDS.md](docs/STANDARDS.md) for the development
 contract.
