@@ -104,5 +104,5 @@ jobs:
           cache: false
           require-lockfile: true
 
-      - name: Publish to npm with provenance
-        run: npm publish --provenance --access public
+      - name: Stage publish to npm with provenance
+        run: npm stage publish --provenance --access public
