@@ -3,13 +3,29 @@ packages:
   - "packages/*"
 
 # Single source of truth for dependency versions across the workspace.
+# `pnpm add` writes new dependencies here automatically.
 catalog:
   "@biomejs/biome": "2.6.11"
   "@types/node": "26.6.12"
+  knip: "6.56.0"
+  lefthook: "2.3.3"
   typescript: "7.0.2"
+
+# pnpm 12: adding a version outside the catalog is an error; all workspace
+# packages consume catalog versions through "catalog:".
+catalogMode: strict
 
 # Supply-chain hardening (pnpm 12 defaults made explicit; 3-day release age).
 minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
 trustPolicy: no-downgrade
 strictDepBuilds: true
 blockExoticSubdeps: true
+
+# Build scripts are blocked unless explicitly approved here.
+allowBuilds:
+  lefthook: true
+
+# Fail `pnpm audit` on high or critical advisories.
+audit:
+  level: high

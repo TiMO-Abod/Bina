@@ -1,0 +1,14 @@
+# Git hooks for local feedback. CI runs the same checks independently.
+# Install with `pnpm exec lefthook install` (also runs on `pnpm install`).
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      run: pnpm exec biome check --write --staged --no-errors-on-unmatched --files-ignore-unknown=true
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: node scripts/check-commit-message.ts {1}

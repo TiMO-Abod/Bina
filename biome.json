@@ -11,6 +11,7 @@
   },
   "formatter": {
     "enabled": true,
+    "useEditorconfig": true,
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100,
@@ -18,6 +19,10 @@
   },
   "linter": {
     "enabled": true,
+    "domains": {
+      "test": "recommended",
+      "types": "recommended"
+    },
     "rules": {
       "preset": "recommended"
     }
