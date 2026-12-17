@@ -78,7 +78,17 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
 - Keep Markdown lint-clean (`pnpm run lint:docs`) and typo-free
   (`pnpm run spellcheck`); run `pnpm run check:fix` before pushing.
 
-## Documentation
+## Good first tasks
+
+Small, low-risk tasks for new contributors (pick any and open a PR):
+
+- Improve wording or add examples in `docs/TOOLING.md` / `docs/STANDARDS.md`.
+- Add property-based test cases to `src/conventional.property.test.ts`.
+- Add an example-based test to `src/conventional.test.ts` for an edge case.
+- Extend `cspell.json` words for project vocabulary you use.
+- Suggest a new Gold badge item (see [docs/STANDARDS.md](docs/STANDARDS.md)).
+
+## Documentation## Documentation
 
 - [docs/TOOLING.md](docs/TOOLING.md) — tool selection, features and comparisons.
 - [docs/STANDARDS.md](docs/STANDARDS.md) — commits, releases, security and

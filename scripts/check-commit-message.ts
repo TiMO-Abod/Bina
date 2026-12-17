@@ -1,3 +1,5 @@
+// Copyright the T3 contributors.
+// SPDX-License-Identifier: MIT
 import { readFileSync } from "node:fs"
 import { COMMIT_FORMAT_HELP, isConventionalCommitMessage } from "../src/conventional.ts"
 

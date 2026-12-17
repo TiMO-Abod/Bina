@@ -1,3 +1,5 @@
+// Copyright the T3 contributors.
+// SPDX-License-Identifier: MIT
 export const CONVENTIONAL_TYPES = [
   "build",
   "chore",
