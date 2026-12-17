@@ -32,7 +32,9 @@ the same pull request.
 - Keep PRs focused and small. Describe the behavior change, verification and
   trade-offs in the PR template.
 - `main` is protected by the **Protect main** ruleset: no direct pushes, no
-  force pushes or deletion, linear history required, and squash merges only.
+  force pushes or deletion, linear history required, squash merges only, and
+  code scanning merge protection (CodeQL blocks error-level alerts and
+  security alerts of high/critical severity).
 - Required checks on `main`:
   - `Node / TypeScript` (Biome, typecheck, Knip, coverage, build, audit, PR
     title)
@@ -101,9 +103,11 @@ the same pull request.
   and Dependabot cooldown. Both are required checks; `zizmor` uploads SARIF to
   code scanning.
 - CodeQL default setup runs the extended query suite for JavaScript/TypeScript
-  and Actions. Secret scanning with push protection, Dependabot alerts and
-  security updates, private vulnerability reporting and OpenSSF Scorecard are
-  enabled.
+  and Actions; the ruleset blocks merges while CodeQL reports error-level or
+  high/critical security alerts. Secret scanning with push protection,
+  Dependabot alerts and security updates, private vulnerability reporting and
+  OpenSSF Scorecard are enabled (Scorecard publishes results and SARIF, which
+  appears as its own code scanning tool).
 - Do not add a new third-party action without checking its maintenance,
   permissions and SHA-pinned release. Prefer official `actions/*` and
   well-maintained tools.

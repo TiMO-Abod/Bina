@@ -37,6 +37,8 @@ maintainer a reasonable window to release a fix before disclosing publicly.
   - required status checks: `Node / TypeScript`, `Actions / actionlint`,
     `Actions / zizmor`, `Security / Dependency review`,
     `Analyze (javascript-typescript)`, `Analyze (actions)`
+  - CodeQL code scanning merge protection: merges are blocked by error-level
+    alerts or security alerts of high/critical severity
   - branch deletion and force pushes blocked
 - Tags matching `v*` protected by the `Protect version tags` ruleset (no update
   or deletion)

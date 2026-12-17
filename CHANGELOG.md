@@ -33,7 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Required checks cover workflow linting/security analysis and dependency
-  review on `main`; tag ruleset protects `v*` tags.
+  review on `main`; `Protect main` requires linear history, squash-only merges,
+  and CodeQL code scanning merge protection; tag ruleset protects `v*` tags.
 - CodeQL default setup with the extended query suite; secret scanning, push
   protection, Dependabot alerts/security updates, and private vulnerability
   reporting enabled.

@@ -168,17 +168,17 @@ Prettier remains the choice when a project depends on niche ESLint plugins
 
 ## CI and repository security
 
-| Tool                | What it checks                                                  | Where                      |
-| ------------------- | --------------------------------------------------------------- | -------------------------- |
-| `Node / TypeScript` | Biome, typecheck, Knip, coverage, build, audit, PR title        | `.github/workflows/ci.yml` |
-| `actionlint`        | Workflow syntax, expressions, shell/Python snippets             | CI job, required           |
-| `zizmor`            | Workflow security: injection, permissions, credentials, pinning | CI job, required + SARIF   |
-| Dependency Review   | New dependency vulnerabilities and license policy on PRs        | PR workflow, required      |
-| CodeQL              | Code scanning with the extended query suite                     | Default setup, required    |
-| OpenSSF Scorecard   | Repository security posture; publishes results and SARIF        | Push/schedule workflow     |
-| Dependabot          | Weekly npm and GitHub Actions updates, grouped                  | Repository settings        |
-| Secret scanning     | Leaked credentials with push protection                         | Repository settings        |
-| `pnpm audit`        | Known high/critical advisories                                  | Node job                   |
+| Tool                | What it checks                                                   | Where                      |
+| ------------------- | ---------------------------------------------------------------- | -------------------------- |
+| `Node / TypeScript` | Biome, typecheck, Knip, coverage, build, audit, PR title         | `.github/workflows/ci.yml` |
+| `actionlint`        | Workflow syntax, expressions, shell/Python snippets              | CI job, required           |
+| `zizmor`            | Workflow security: injection, permissions, credentials, pinning  | CI job, required + SARIF   |
+| Dependency Review   | New dependency vulnerabilities and license policy on PRs         | PR workflow, required      |
+| CodeQL              | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required    |
+| OpenSSF Scorecard   | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow     |
+| Dependabot          | Weekly npm and GitHub Actions updates, grouped                   | Repository settings        |
+| Secret scanning     | Leaked credentials with push protection                          | Repository settings        |
+| `pnpm audit`        | Known high/critical advisories                                   | Node job                   |
 
 `actionlint` catches syntax errors before GitHub does. `zizmor` covers the
 security class of workflow mistakes that actionlint does not. Dependency Review
