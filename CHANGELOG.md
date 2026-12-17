@@ -13,11 +13,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Node.js 26 type stripping and `node:test`.
 - CI workflow with SHA-pinned actions and required status checks, plus
   contribution, security, license, and community files.
-- pnpm 12 workspace hardening: `catalogMode: strict`, `minimumReleaseAgeStrict`,
-  explicit `allowBuilds` for Lefthook, and `audit.level: high`.
+- pnpm 12 workspace hardening: `catalogMode: strict`, `minimumReleaseAgeStrict`
+  (7-day release age aligned with the Dependabot cooldown), explicit
+  `allowBuilds` for Lefthook, and `audit.level: high`.
+- Documentation quality gates: markdownlint-cli2, cspell, a weekly lychee link
+  check, and Lefthook markdownlint for staged Markdown.
+- Architecture decision records under `docs/adr/`.
+- SSH-signed commits and tags enforced by `required_signatures`.
+- VS Code recommendations for Biome, EditorConfig, markdownlint, cspell,
+  GitHub Actions and YAML.
+
+### Changed
+
+- `minimumReleaseAge` raised from 3 to 7 days to match the Dependabot
+  cooldown; catalog pins moved to the newest mature versions (Biome 2.6.10,
+  Knip 6.55.0, Lefthook 2.3.2).
+- Coverage thresholds raised to 100% for lines, branches and functions;
+  `firstLine` in `src/conventional.ts` was rewritten to avoid an unreachable
+  branch.
 - Biome 2.6 rule domains (`test`, `types`), EditorConfig integration, and a
   GitHub-annotated reporter for CI.
-- CI gates: coverage thresholds, Knip unused-code detection, `pnpm audit`,
+- CI gates: 100% coverage thresholds, Knip unused-code detection, `pnpm audit`,
   Conventional Commits PR-title validation, `actionlint`, `zizmor`, Dependency
   Review, and OpenSSF Scorecard.
 - Local git hooks via Lefthook: staged Biome fixes and commit-message

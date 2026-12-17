@@ -30,7 +30,8 @@ function isConventionalType(value: string): value is ConventionalType {
 }
 
 function firstLine(message: string): string {
-  return message.split(/\r?\n/, 1)[0] ?? ""
+  const newline = message.search(/\r?\n/)
+  return newline === -1 ? message : message.slice(0, newline)
 }
 
 /**

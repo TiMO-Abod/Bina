@@ -2,7 +2,7 @@
   "name": "t3",
   "version": "0.0.0",
   "private": true,
-  "description": "T3 — TiMO-Abod workspace.",
+  "description": "T3 \u2014 TiMO-Abod workspace.",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
@@ -10,25 +10,29 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "verify": "pnpm run check && pnpm run typecheck && pnpm run check:unused && pnpm run test:coverage && pnpm run build",
+    "verify": "pnpm run check && pnpm run typecheck && pnpm run check:unused && pnpm run lint:docs && pnpm run spellcheck && pnpm run test:coverage && pnpm run build",
     "audit": "pnpm audit",
     "check": "biome check .",
     "check:ci": "biome check --reporter=github .",
     "check:fix": "biome check --write .",
     "check:unused": "knip",
     "lint": "biome lint .",
+    "lint:docs": "markdownlint-cli2 \"**/*.md\" \"!node_modules/**\"",
+    "spellcheck": "cspell --no-progress --no-summary \"**/*.md\"",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
     "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
+    "cspell": "catalog:",
     "knip": "catalog:",
     "lefthook": "catalog:",
+    "markdownlint-cli2": "catalog:",
     "typescript": "catalog:"
   }
 }

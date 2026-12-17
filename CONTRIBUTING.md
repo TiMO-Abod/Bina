@@ -25,7 +25,8 @@ pnpm install   # installs dependencies and Lefthook Git hooks
    pnpm run audit
    ```
 
-   `verify` runs Biome, TypeScript, Knip, coverage thresholds and the build.
+   `verify` runs Biome, TypeScript, Knip, documentation lint + spellcheck,
+   coverage thresholds and the build.
    Use `pnpm run check:fix` to apply safe Biome fixes and `pnpm run format` to
    format files in place.
 
@@ -48,16 +49,33 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
 - Pin GitHub Actions to a full commit SHA (enforced by the repository setting)
   and keep `permissions` minimal. Pass untrusted values through `env`.
 - Tests use the built-in `node:test` runner and `node:assert/strict`; no test
-  framework is required. Coverage thresholds are 90% for lines, branches and
+  framework is required. Coverage thresholds are 100% for lines, branches and
   functions.
-- Local Git hooks live in `lefthook.yml`; they run Biome on staged files and
-  validate the commit message.
+- Commits and tags must be SSH-signed. Generate a dedicated signing key
+  (`ssh-keygen -t ed25519 -f ~/.ssh/<signing-key>`), add its public key to
+  GitHub (Settings → SSH and GPG keys → Key type: Signing key) and point
+  `user.signingkey` at the **private key file**:
+
+  ```bash
+  git config --global gpg.format ssh
+  git config --global user.signingkey ~/.ssh/<signing-key>
+  git config --global commit.gpgsign true
+  git config --global tag.gpgsign true
+  ```
+
+  Squash-merge commits are signed automatically by GitHub.
+- Local Git hooks live in `lefthook.yml`; they run Biome and markdownlint on
+  staged files and validate the commit message.
+- Keep Markdown lint-clean (`pnpm run lint:docs`) and typo-free
+  (`pnpm run spellcheck`); run `pnpm run check:fix` before pushing.
 
 ## Documentation
 
 - [docs/TOOLING.md](docs/TOOLING.md) — tool selection, features and comparisons.
 - [docs/STANDARDS.md](docs/STANDARDS.md) — commits, releases, security and
   dependency policy.
+- [docs/adr/](docs/adr/) — architecture decision records; add one for any
+  significant tool or policy change.
 - [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format; add entries for
   user-visible changes.
 

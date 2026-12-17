@@ -1,8 +1,10 @@
 {
   "recommendations": [
     "biomejs.biome",
+    "davidanson.vscode-markdownlint",
     "editorconfig.editorconfig",
     "github.vscode-github-actions",
-    "redhat.vscode-yaml"
+    "redhat.vscode-yaml",
+    "streetsidesoftware.code-spell-checker"
   ]
 }

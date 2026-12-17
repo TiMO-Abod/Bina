@@ -42,7 +42,9 @@ pnpm run audit      # high/critical advisory gate
 | `pnpm run format:check`  | Check formatting without writing                      |
 | `pnpm run typecheck`     | TypeScript check (`tsc --noEmit`)                     |
 | `pnpm run test`          | Node.js built-in test runner (`.test.ts` files)       |
-| `pnpm run test:coverage` | Tests with 90% line/branch/function thresholds        |
+| `pnpm run test:coverage` | Tests with 100% line/branch/function thresholds       |
+| `pnpm run lint:docs`     | markdownlint-cli2 over Markdown docs                  |
+| `pnpm run spellcheck`    | cspell over Markdown docs                             |
 | `pnpm run build`         | Emit JavaScript + declarations to `dist/`             |
 | `pnpm run audit`         | `pnpm audit` at high severity                         |
 
@@ -54,6 +56,7 @@ pnpm run audit      # high/critical advisory gate
 │  ├─ workflows/ci.yml              # Biome, types, Knip, coverage, build, audit, actionlint, zizmor
 │  ├─ workflows/dependency-review.yml
 │  ├─ workflows/scorecard.yml       # OpenSSF Scorecard (push + weekly)
+│  ├─ workflows/links.yml           # Weekly lychee link check
 │  ├─ ISSUE_TEMPLATE/               # Issue forms
 │  ├─ dependabot.yml                # Weekly npm + Actions updates
 │  ├─ release.yml                   # Generated release-note categories
@@ -61,10 +64,13 @@ pnpm run audit      # high/critical advisory gate
 │  └─ PULL_REQUEST_TEMPLATE.md
 ├─ docs/
 │  ├─ TOOLING.md                    # Tool research, features and comparisons
-│  └─ STANDARDS.md                  # Engineering and security standards
+│  ├─ STANDARDS.md                  # Engineering and security standards
+│  └─ adr/                          # Architecture Decision Records
 ├─ scripts/                         # Type-checked maintenance scripts
 ├─ src/                             # Application source + tests
+├─ .markdownlint-cli2.yaml          # Markdown lint rules
 ├─ biome.json                       # Linter, formatter, assist
+├─ cspell.json                      # Spellcheck words and ignores
 ├─ knip.json                        # Unused-code configuration
 ├─ lefthook.yml                     # Local Git hooks
 ├─ pnpm-workspace.yaml              # Workspace + catalog + supply-chain policy
@@ -74,13 +80,16 @@ pnpm run audit      # high/critical advisory gate
 
 ## Quality and security defaults
 
-- **pnpm 12**: strict catalog mode, 3-day release age, `trustPolicy:
+- **pnpm 12**: strict catalog mode, 7-day release age, `trustPolicy:
   no-downgrade`, explicit build approval, exotic-subdependency blocking, and
   `audit.level: high`. CI installs with a frozen lockfile requirement.
 - **Biome 2**: recommended rules plus `test` and `types` domains, EditorConfig
   support, organize imports, and GitHub annotations in CI.
-- **Tests**: Node's built-in runner with coverage thresholds; **Knip** catches
-  unused files, exports and dependencies; **Lefthook** enforces checks locally.
+- **Tests**: Node's built-in runner with 100% coverage thresholds; **Knip**
+  catches unused files, exports and dependencies; **Lefthook** enforces checks
+  locally.
+- **Docs**: markdownlint and cspell gate the documentation; lychee checks
+  links weekly. Decisions are recorded as ADRs under [docs/adr](docs/adr/).
 - **CI**: SHA-pinned actions, minimal token permissions, `actionlint`, `zizmor`,
   Dependency Review, CodeQL, OpenSSF Scorecard and Dependabot.
 - **Repository**: squash-only merges, linear history, required checks, CodeQL
