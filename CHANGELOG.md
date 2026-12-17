@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- REUSE badge (API verified: compliant).
 - `LICENSES/MIT.txt` added for full REUSE v3.3 compliance.
 - Release workflow uploads the Sigstore attestation bundles (`.intoto.jsonl`)
   alongside release assets so OpenSSF Scorecard detects signed releases.
