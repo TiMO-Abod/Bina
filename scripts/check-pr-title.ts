@@ -1,3 +1,5 @@
+// Copyright the T3 contributors.
+// SPDX-License-Identifier: MIT
 import { COMMIT_FORMAT_HELP, parseConventionalCommit } from "../src/conventional.ts"
 
 const title = (process.env.PR_TITLE ?? process.argv[2] ?? "").trim()
