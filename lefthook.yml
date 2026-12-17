@@ -8,6 +8,10 @@ pre-commit:
       run: pnpm exec biome check --write --staged --no-errors-on-unmatched --files-ignore-unknown=true
       stage_fixed: true
 
+    - name: markdownlint
+      glob: "*.md"
+      run: pnpm exec markdownlint-cli2 {staged_files}
+
 commit-msg:
   jobs:
     - name: conventional-commit

@@ -38,6 +38,12 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      - name: Lint Markdown docs
+        run: pnpm run lint:docs
+
+      - name: Spellcheck documentation
+        run: pnpm run spellcheck
+
       - name: Knip (unused files, exports and dependencies)
         run: pnpm run check:unused
 

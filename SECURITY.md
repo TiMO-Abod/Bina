@@ -20,7 +20,9 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 
 ## Repository hardening in place
 
-- Secret scanning and push protection enabled
+- Secret scanning and push protection enabled (validity checks and
+  non-provider/generic patterns require GitHub Secret Protection and are not
+  available on this plan)
 - Dependabot alerts and Dependabot security updates enabled; weekly grouped
   updates for npm and GitHub Actions with a 7-day cooldown
 - CodeQL default setup with the extended query suite for JavaScript/TypeScript
@@ -31,6 +33,7 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 - `pnpm audit` at high severity in CI
 - `actionlint` and `zizmor` required checks for GitHub Actions workflows
 - OpenSSF Scorecard workflow on `main` and weekly, publishing results
+- Commits and tags are SSH-signed; `main` enforces `required_signatures`
 - `main` protected by ruleset `Protect main`:
   - pull request required (no direct pushes)
   - linear history required; squash merges only

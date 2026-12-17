@@ -7,19 +7,21 @@ the same pull request.
 
 ## Summary
 
-| Area            | Standard                                                    | Enforced by                                    |
-| --------------- | ----------------------------------------------------------- | ---------------------------------------------- |
-| Commits         | Conventional Commits 1.0.0                                  | `lefthook` commit-msg hook + CI PR-title check |
-| Versioning      | Semantic Versioning 2.0.0                                   | release checklist + protected `v*` tags        |
-| Changelog       | Keep a Changelog 1.1.0                                      | `CHANGELOG.md` review in release PRs           |
-| Code style      | Biome 2 (formatter, linter, organize imports)               | `pnpm run check` / `check:ci` in CI            |
-| Type safety     | TypeScript strict + extra strictness flags                  | `pnpm run typecheck`                           |
-| Tests           | `node:test`, 90% line/branch/function coverage              | `pnpm run test:coverage`                       |
-| Dead code       | Knip for unused files, exports and dependencies             | `pnpm run check:unused`                        |
-| Dependencies    | pnpm 12 catalog, release-age and trust policies, audit high | `pnpm-workspace.yaml` + `pnpm run audit`       |
-| Workflows       | SHA-pinned actions, least privilege, static analysis        | `actionlint`, `zizmor`, repository settings    |
-| Vulnerabilities | CodeQL, Dependency Review, Dependabot, secret scanning      | GitHub + CI required checks                    |
-| Releases        | `vMAJOR.MINOR.PATCH` tag from protected `main`              | tag ruleset + release notes                    |
+| Area            | Standard                                                    | Enforced by                                 |
+| --------------- | ----------------------------------------------------------- | ------------------------------------------- |
+| Commits         | Conventional Commits 1.0.0, SSH-signed                      | signing key + `required_signatures` rule    |
+| Versioning      | Semantic Versioning 2.0.0                                   | release checklist + protected `v*` tags     |
+| Changelog       | Keep a Changelog 1.1.0                                      | `CHANGELOG.md` review in release PRs        |
+| Docs quality    | markdownlint + cspell over Markdown                         | `pnpm run lint:docs` / `spellcheck` in CI   |
+| Code style      | Biome 2 (formatter, linter, organize imports)               | `pnpm run check` / `check:ci` in CI         |
+| Type safety     | TypeScript strict + extra strictness flags                  | `pnpm run typecheck`                        |
+| Tests           | `node:test`, 100% line/branch/function coverage             | `pnpm run test:coverage`                    |
+| Dead code       | Knip for unused files, exports and dependencies             | `pnpm run check:unused`                     |
+| Dependencies    | pnpm 12 catalog, release-age and trust policies, audit high | `pnpm-workspace.yaml` + `pnpm run audit`    |
+| Workflows       | SHA-pinned actions, least privilege, static analysis        | `actionlint`, `zizmor`, repository settings |
+| Vulnerabilities | CodeQL, Dependency Review, Dependabot, secret scanning      | GitHub + CI required checks                 |
+| Releases        | `vMAJOR.MINOR.PATCH` signed tag from protected `main`       | tag ruleset + release notes                 |
+| Decisions       | Architecture Decision Records                               | `docs/adr/` review in change PRs            |
 
 ## Commits and pull requests
 
@@ -31,13 +33,16 @@ the same pull request.
   commit messages with the same parser (`src/conventional.ts`).
 - Keep PRs focused and small. Describe the behavior change, verification and
   trade-offs in the PR template.
+- Commits and tags must be **SSH-signed**: a dedicated ed25519 signing key is
+  registered on the GitHub account and `commit.gpgsign`/`tag.gpgsign` are
+  enabled; the ruleset enforces `required_signatures`.
 - `main` is protected by the **Protect main** ruleset: no direct pushes, no
-  force pushes or deletion, linear history required, squash merges only, and
-  code scanning merge protection (CodeQL blocks error-level alerts and
-  security alerts of high/critical severity).
+  force pushes or deletion, linear history required, squash merges only,
+  signed commits required, and code scanning merge protection (CodeQL blocks
+  error-level alerts and security alerts of high/critical severity).
 - Required checks on `main`:
-  - `Node / TypeScript` (Biome, typecheck, Knip, coverage, build, audit, PR
-    title)
+  - `Node / TypeScript` (Biome, typecheck, docs lint + spellcheck, Knip,
+    coverage, build, audit, PR title)
   - `Actions / actionlint`
   - `Actions / zizmor`
   - `Security / Dependency review`
@@ -51,8 +56,8 @@ the same pull request.
 
 - Runtime source lives in `src/`; tests are `src/**/*.test.ts` and run with
   Node's built-in test runner.
-- Coverage must stay at or above **90%** for lines, branches and functions.
-  The CI command fails below the thresholds.
+- Coverage must stay at **100%** for lines, branches and functions. Avoid
+  unreachable defensive branches; the CI command fails below the thresholds.
 - Strict TypeScript flags are enabled in `tsconfig.json`, including
   `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
   `erasableSyntaxOnly`, `verbatimModuleSyntax` and `allowImportingTsExtensions`.
@@ -68,7 +73,8 @@ the same pull request.
 - All versions live in the pnpm **catalog** in `pnpm-workspace.yaml`; package
   manifests reference `"catalog:"`. `catalogMode: strict` makes `pnpm add` add
   new dependencies to the catalog and rejects versions outside it.
-- `minimumReleaseAge: 4320` (3 days) with `minimumReleaseAgeStrict: true` blocks
+- `minimumReleaseAge: 10080` (7 days, matching the Dependabot cooldown) with
+  `minimumReleaseAgeStrict: true` blocks
   packages published too recently. `trustPolicy: no-downgrade` rejects weaker
   provenance than a previously trusted version. `strictDepBuilds` and
   `blockExoticSubdeps` block unreviewed install scripts and non-registry
@@ -128,6 +134,14 @@ The project is unreleased until the first `v*` tag is created. The process is:
 
 `0.y.z` versions may change behavior between minor releases; document breaking
 changes under **Changed** or **Removed** in the changelog.
+
+## Architecture decisions
+
+Recorded in [docs/adr/](adr/) using the template in
+[docs/adr/0000-template.md](adr/0000-template.md). Accepted records cover the
+package manager (0001), Biome (0002), the test runner (0003), the commit
+parser (0004), Dependabot (0005), CodeQL default setup (0006) and signed
+commits (0008); release automation (0007) is proposed.
 
 ## Review and maintenance
 
