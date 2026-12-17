@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Single source of truth for dependency versions across the workspace.
+catalog:
+  "@biomejs/biome": "2.6.11"
+  "@types/node": "26.6.12"
+  typescript: "7.0.2"
+
+# Supply-chain hardening (pnpm 12 defaults made explicit; 3-day release age).
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+strictDepBuilds: true
+blockExoticSubdeps: true
