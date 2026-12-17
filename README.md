@@ -3,6 +3,7 @@
 # T3
 
 [![CI](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Created in [T3 Code](https://t3.codes).
@@ -50,6 +51,7 @@ pnpm run build      # tsc -p tsconfig.build.json -> dist/
 │  ├─ dependabot.yml        # Weekly updates for npm + Actions
 │  ├─ CODEOWNERS
 │  └─ PULL_REQUEST_TEMPLATE.md
+├─ docs/TOOLING.md          # pnpm, Biome, TypeScript research + comparisons
 ├─ src/                     # Application source + tests
 ├─ biome.json               # Linter, formatter, assist
 ├─ pnpm-workspace.yaml      # Workspace + catalog + supply-chain policy
@@ -64,8 +66,14 @@ pnpm run build      # tsc -p tsconfig.build.json -> dist/
   no-downgrade`, `strictDepBuilds`, and `blockExoticSubdeps`.
 - `biome.json` enables the recommended rules, organize-imports on save, and
   respects `.gitignore`.
-- CI pins every action to a full commit SHA, runs with `contents: read`, and has
-  a required status check (`Node / TypeScript`) on `main`.
+- CI pins every action to a full commit SHA, runs with `contents: read`, and
+  requires `Node / TypeScript` plus CodeQL (`Analyze (javascript-typescript)`,
+  `Analyze (actions)`) on `main`.
+- CodeQL (extended suite), Dependabot, secret scanning with push protection and
+  private vulnerability reporting are enabled.
+
+See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale,
+pnpm 12 / Biome 2 features, and comparison with alternatives.
 
 ## Contributing
 

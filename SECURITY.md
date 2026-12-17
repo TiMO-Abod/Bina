@@ -22,10 +22,11 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 
 - Secret scanning and push protection enabled
 - Dependabot alerts and Dependabot security updates enabled
+- CodeQL default setup (extended query suite) for JavaScript/TypeScript and Actions
 - Private vulnerability reporting enabled
 - `main` protected by ruleset `Protect main`:
   - pull request required (no direct pushes)
-  - required status check `Node / TypeScript`
+  - required status checks: `Node / TypeScript`, `Analyze (javascript-typescript)`, `Analyze (actions)`
   - branch deletion and force pushes blocked
 - Actions: default `GITHUB_TOKEN` permissions are read-only and every action
   must be pinned to a full commit SHA (`sha_pinning_required`)
