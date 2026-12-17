@@ -93,5 +93,4 @@ jobs:
           version: 1.33.1
           persona: regular
           advanced-security: true
-          annotations: true
           token: ${{ github.token }}
