@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Release process: release-please commits are amended and signed locally
+  before merging so `required_signatures` passes on release PRs.
 - Initial TypeScript workspace: pnpm 12 catalog, Biome 2, TypeScript 7,
   Node.js 26 type stripping and `node:test`.
 - CI workflow with SHA-pinned actions and required status checks, plus
