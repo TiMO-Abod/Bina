@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- OpenSSF Best Practices badge (project 18318).
 - Release process: release-please commits are amended and signed locally
   before merging so `required_signatures` passes on release PRs.
 - Initial TypeScript workspace: pnpm 12 catalog, Biome 2, TypeScript 7,
