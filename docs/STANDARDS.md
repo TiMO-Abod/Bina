@@ -186,8 +186,10 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
    `TiMO-Abod/T3`, workflow `release.yml`, filename `release.yml`.
 2. Set the repository variable `NPM_PUBLISH=true` (Settings → Variables →
    Actions) to enable the `Publish / npm` job in `.github/workflows/release.yml`.
-3. Each release then publishes with `npm publish --provenance --access public`,
-   and npm records the build provenance (visible on the package page).
+3. Each release stages the version with `npm stage publish --provenance
+   --access public`; the staged version appears under npm "Staged Packages"
+   and is published after explicit approval on npmjs.com. npm records the
+   build provenance on the package page.
 
 - `dist-tags` policy: `latest` for stable releases; pre-releases (when used)
   are published under `next` via release-please prerelease configuration.
