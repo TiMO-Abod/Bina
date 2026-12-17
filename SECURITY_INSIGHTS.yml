@@ -1,0 +1,71 @@
+header:
+  schema-version: 1.1.0
+  last-updated: "2026-12-18"
+  expiration-date: "2027-12-18T00:00:00.000Z"
+  project-url: https://github.com/TiMO-Abod/T3
+  project-releases: https://github.com/TiMO-Abod/T3/releases
+  repository-status: active
+  email: khethermohammedxvip@gmail.com
+project:
+  name: T3
+  homepage: https://github.com/TiMO-Abod/T3
+  repositories:
+    - id: t3
+      url: https://github.com/TiMO-Abod/T3
+      ci-jobs:
+        - name: Node / TypeScript (24) and (26)
+          jobs-run-standalone: yes
+          jobs:
+            - name: Full quality gate
+              open-vulnerability-limits: no
+              upload-artifacts: yes
+              comments: Biome, typecheck, Knip, 100% coverage, build, audit
+        - id: t3-security
+          url: https://github.com/TiMO-Abod/T3/security
+          comments: Code scanning (CodeQL extended), secret scanning, Dependabot
+  vulnerability-reporting:
+    contacts:
+      - uri: https://github.com/TiMO-Abod/T3/security/advisories/new
+    comments: Private vulnerability reporting; acknowledgement within a few days (<=14)
+  documentation:
+    - https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md
+    - https://github.com/TiMO-Abod/T3/blob/main/docs/TOOLING.md
+repository:
+  url: https://github.com/TiMO-Abod/T3
+  status: active
+  accept-vulnerability-reports: yes
+  vulnerability-reports: https://github.com/TiMO-Abod/T3/security/advisories/new
+  security:
+    contacts:
+      - uri: https://github.com/TiMO-Abod/T3/security/advisories/new
+    bug-bounty: no
+dependencies:
+  third-party: true
+  sbom:
+    - https://github.com/TiMO-Abod/T3/releases/download/v0.1.0/sbom.cdx.json
+  dependencies-lifecycle: Weekly Dependabot (grouped, 7-day cooldown); pnpm catalog with release-age/trust policies
+  environment-dependencies:
+    - name: Node.js
+      version: ">=24"
+      platforms: [linux, macos, windows]
+distribution:
+  distribution-points:
+    - https://github.com/TiMO-Abod/T3/releases
+  packages:
+    - registry: npm
+      url: https://www.npmjs.com/package/@timo-abod/t3
+security-artifacts:
+  self-assessment:
+    - https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md
+  third-party-assessment:
+    - https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3
+security-testing:
+  static-analysis:
+    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/ci.yml
+    - comment: CodeQL extended suite (JS/TS + Actions); zizmor and actionlint for workflows
+  sbom:
+    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/release.yml
+    - comment: CycloneDX SBOM generated from pnpm-lock.yaml and attested (Sigstore)
+  dynamic-analysis:
+    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/ci.yml
+    - comment: node:test suite with 100% line/branch/function coverage thresholds
