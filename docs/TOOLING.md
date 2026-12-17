@@ -186,8 +186,11 @@ and CodeQL catch vulnerable dependencies and code patterns; Scorecard grades
 the repository's overall posture. They overlap on purpose: each fails at a
 different stage and produces a different signal.
 
-Dependabot is native and requires no extra app. If its pnpm catalog support
-proves insufficient, Renovate is the alternative (it understands
+Dependabot is native and requires no extra app. Both ecosystems set
+`cooldown.default-days: 7` so version-update PRs wait a week after a release
+(matching the 7-day floor zizmor's `dependabot-cooldown` audit expects; the
+GitHub default is 3 days). Security updates ignore cooldown. If its pnpm catalog
+support proves insufficient, Renovate is the alternative (it understands
 `pnpm-workspace.yaml` catalogs); do not run both at the same time.
 
 ## References

@@ -81,8 +81,10 @@ the same pull request.
   permissive allowlist: `0BSD`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`,
   `BlueOak-1.0.0`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`. Adding a dependency
   under another license requires an explicit policy change.
-- Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC) and groups
-  updates. Renovate is a supported alternative if pnpm catalog support in
+- Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC), groups
+  updates, and applies a 7-day cooldown (`default-days: 7`) so new releases age
+  before a version-update PR is opened; security updates are not delayed by
+  cooldown. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
 
 ## GitHub Actions security
@@ -95,8 +97,9 @@ the same pull request.
 - Untrusted values (for example a PR title) are passed through `env`, never
   interpolated directly into `run` scripts.
 - `actionlint` validates workflow syntax and expressions; `zizmor` audits for
-  injection, credential persistence, excessive permissions and unpinned
-  actions. Both are required checks.
+  injection, credential persistence, excessive permissions, unpinned actions
+  and Dependabot cooldown. Both are required checks; `zizmor` uploads SARIF to
+  code scanning.
 - CodeQL default setup runs the extended query suite for JavaScript/TypeScript
   and Actions. Secret scanning with push protection, Dependabot alerts and
   security updates, private vulnerability reporting and OpenSSF Scorecard are
@@ -141,5 +144,6 @@ changes under **Changed** or **Removed** in the changelog.
 - [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 - [GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - [Dependency Review](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review)
+- [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard)
 - [SLSA](https://slsa.dev/)

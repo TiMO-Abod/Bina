@@ -22,7 +22,7 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 
 - Secret scanning and push protection enabled
 - Dependabot alerts and Dependabot security updates enabled; weekly grouped
-  updates for npm and GitHub Actions
+  updates for npm and GitHub Actions with a 7-day cooldown
 - CodeQL default setup with the extended query suite for JavaScript/TypeScript
   and Actions
 - Dependency Review on every pull request (high/critical vulnerabilities and a
