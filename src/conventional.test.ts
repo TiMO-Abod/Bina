@@ -51,6 +51,7 @@ test("rejects headers longer than 100 characters", () => {
 test("allows Git-generated headers for commit messages only", () => {
   for (const header of [
     'Merge branch "main" into feature',
+    "Merge   ",
     'Revert "feat: add login"',
     "fixup! fix(api): validate body",
     "squash! feat: add login",
