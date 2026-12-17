@@ -31,5 +31,5 @@ jobs:
           license-check: true
           # cspell bundles data dictionaries whose content licenses (WTFPL,
           # CC-BY-SA-4.0, PSF-2.0) govern the data, not our distribution.
-          allow-dependencies-licenses: "@cspell/dict-django, @cspell/dict-en-common-misspellings, argparse"
+          allow-dependencies-licenses: "pkg:npm/@cspell/dict-django, pkg:npm/@cspell/dict-en-common-misspellings, pkg:npm/argparse"
           allow-licenses: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BlueOak-1.0.0, CC0-1.0, ISC, MIT, Unlicense
