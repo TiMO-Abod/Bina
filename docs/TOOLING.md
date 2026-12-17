@@ -173,17 +173,21 @@ Prettier remains the choice when a project depends on niche ESLint plugins
 
 ## CI and repository security
 
-| Tool                | What it checks                                                   | Where                      |
-| ------------------- | ---------------------------------------------------------------- | -------------------------- |
-| `Node / TypeScript` | Biome, typecheck, Knip, coverage, build, audit, PR title         | `.github/workflows/ci.yml` |
-| `actionlint`        | Workflow syntax, expressions, shell/Python snippets              | CI job, required           |
-| `zizmor`            | Workflow security: injection, permissions, credentials, pinning  | CI job, required + SARIF   |
-| Dependency Review   | New dependency vulnerabilities and license policy on PRs         | PR workflow, required      |
-| CodeQL              | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required    |
-| OpenSSF Scorecard   | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow     |
-| Dependabot          | Weekly npm and GitHub Actions updates, grouped                   | Repository settings        |
-| Secret scanning     | Leaked credentials with push protection                          | Repository settings        |
-| `pnpm audit`        | Known high/critical advisories                                   | Node job                   |
+| Tool                  | What it checks                                                   | Where                         |
+| --------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `Node / TypeScript`   | Biome, typecheck, Knip, coverage, build, audit, PR title         | `.github/workflows/ci.yml`    |
+| `actionlint`          | Workflow syntax, expressions, shell/Python snippets              | CI job, required              |
+| `zizmor`              | Workflow security: injection, permissions, credentials, pinning  | CI job, required + SARIF      |
+| Dependency Review     | New dependency vulnerabilities and license policy on PRs         | PR workflow, required         |
+| CodeQL                | Code scanning, extended suite; ruleset blocks error/high+ alerts | Default setup, required       |
+| OpenSSF Scorecard     | Repository security posture; publishes results and SARIF (6.6)   | Push/schedule workflow        |
+| Dependabot            | Weekly npm and GitHub Actions updates, grouped, cooldown 7d      | Repository settings           |
+| Dependabot auto-merge | Squash auto-merge for patch/minor after required checks          | PR workflow                   |
+| release-please        | Release PRs, version bump, CHANGELOG, tag and release            | Push/`main` workflow          |
+| Release artifacts     | Verify + build + CycloneDX SBOM + provenance/SBOM attestations   | `release: published` workflow |
+| Secret scanning       | Leaked credentials with push protection                          | Repository settings           |
+| Secret scanning       | Leaked credentials with push protection                          | Repository settings           |
+| `pnpm audit`          | Known high/critical advisories                                   | Node job                      |
 
 `actionlint` catches syntax errors before GitHub does. `zizmor` covers the
 security class of workflow mistakes that actionlint does not. Dependency Review
@@ -194,9 +198,32 @@ different stage and produces a different signal.
 Dependabot is native and requires no extra app. Both ecosystems set
 `cooldown.default-days: 7` so version-update PRs wait a week after a release
 (matching the 7-day `minimumReleaseAge` policy; the GitHub default is 3 days).
-Security updates ignore cooldown. If its pnpm catalog
-support proves insufficient, Renovate is the alternative (it understands
-`pnpm-workspace.yaml` catalogs); do not run both at the same time.
+Security updates ignore cooldown. Patch/minor PRs are squash auto-merged
+after the required checks (`.github/workflows/dependabot-auto-merge.yml`);
+grouped updates and majors stay manual. `katex` is ignored because its
+advisory fix is not resolvable in range (covered by `pnpm audit`). If its
+pnpm catalog support proves insufficient, Renovate is the alternative (it
+understands `pnpm-workspace.yaml` catalogs); do not run both at the same
+time.
+
+## Release automation and artifacts
+
+- **release-please** (`googleapis/release-please-action`, SHA-pinned) parses
+  the Conventional Commits history, keeps an open release PR
+  (`chore(release): <version>`), bumps `package.json`, rewrites
+  `CHANGELOG.md`, and on merge creates the `v*` tag and GitHub release. Config
+  lives in `.release-please-config.json` + `.release-please-manifest.json`.
+  Alternatives rejected: semantic-release (publishes straight from `main`,
+  harder to review) and Changesets (per-PR authoring overhead for one
+  package).
+- **`.github/workflows/release.yml`** runs on `release: published` (and
+  `workflow_dispatch` for smoke tests): verify, build, package `dist/`,
+  CycloneDX SBOM from `pnpm-lock.yaml` via `anchore/sbom-action`, and
+  attestations through `actions/attest` (build provenance + SBOM bound to the
+  artifact) with `id-token`/`attestations`/`artifact-metadata` permissions.
+  Artifacts upload to the release and `gh attestation verify` validates them.
+- This is the SLSA "provenance + verifiable artifacts" baseline; full SLSA
+  Build L3 isolation is out of scope for now.
 
 ## Documentation quality
 

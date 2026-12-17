@@ -20,11 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   check, and Lefthook markdownlint for staged Markdown.
 - Architecture decision records under `docs/adr/`.
 - SSH-signed commits and tags enforced by `required_signatures`.
+- Release automation: release-please release PRs plus an artifact workflow
+  that verifies, builds, and attests build provenance and a CycloneDX SBOM on
+  published releases.
+- Dependabot patch/minor auto-merge policy after all required checks.
 - VS Code recommendations for Biome, EditorConfig, markdownlint, cspell,
   GitHub Actions and YAML.
 
 ### Changed
 
+- Dependabot ignores `katex`: the advisory fix is not resolvable in range
+  and covered by `pnpm audit`.
 - `minimumReleaseAge` raised from 3 to 7 days to match the Dependabot
   cooldown; catalog pins moved to the newest mature versions (Biome 2.6.10,
   Knip 6.55.0, Lefthook 2.3.2).

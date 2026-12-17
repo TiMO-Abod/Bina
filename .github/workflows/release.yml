@@ -1,0 +1,76 @@
+name: Release artifacts
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-artifacts-${{ github.event.release.tag_name || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  artifacts:
+    name: Build / verify / attest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: false
+          require-lockfile: true
+
+      - name: Verify
+        run: pnpm run verify
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Package dist
+        run: |
+          name="dist-${TAG:-${GITHUB_SHA::7}}.zip"
+          (cd dist && zip -r "../$name" .)
+          echo "ARTIFACT=$name" >> "$GITHUB_ENV"
+
+      - name: Generate SBOM (CycloneDX from pnpm-lock.yaml)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          file: pnpm-lock.yaml
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          artifact-name: sbom-cdx
+          upload-artifact: "true"
+          upload-release-assets: "true"
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ env.ARTIFACT }}
+
+      - name: Attest SBOM against the artifact
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ env.ARTIFACT }}
+          sbom-path: sbom.cdx.json
+
+      - name: Upload artifacts to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$ARTIFACT" sbom.cdx.json --clobber --repo TiMO-Abod/T3
