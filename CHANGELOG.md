@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Governance and contribution-authorization docs: `docs/GOVERNANCE.md`,
+  DCO sign-off requirement in CONTRIBUTING.md.
 - OpenSSF Best Practices badge (project 18318).
 - Release process: release-please commits are amended and signed locally
   before merging so `required_signatures` passes on release PRs.

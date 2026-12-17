@@ -67,6 +67,9 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
   Squash-merge commits are signed automatically by GitHub. If you keep email
   privacy enabled, set `user.email` to your noreply address
   (`<id>+<login>@users.noreply.github.com`) so signed commits verify.
+- **Developer Certificate of Origin (DCO)**: create commits with
+  `git commit -s` so they carry a `Signed-off-by:` trailer asserting you are
+  legally authorized to submit the change (license remains MIT).
 - Local Git hooks live in `lefthook.yml`; they run Biome and markdownlint on
   staged files and validate the commit message.
 - Releases are automated by release-please: merge work as usual and the
