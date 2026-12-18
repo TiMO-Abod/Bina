@@ -262,7 +262,7 @@ time.
 ## References
 
 - pnpm settings: <https://pnpm.io/settings>
-- pnpm 12 differences: <https://pnpm.io/blog/2026/08/10/whats-different-in-pnpm-12>
+- pnpm releases (12.x): <https://pnpm.io/blog>
 - pnpm supply-chain security: <https://pnpm.io/supply-chain-security>
 - pnpm catalogs: <https://pnpm.io/catalogs>
 - pnpm continuous integration: <https://pnpm.io/continuous-integration>
