@@ -1,0 +1,34 @@
+# Copyright the T3 contributors.
+# SPDX-License-Identifier: MIT
+[project]
+name = "t3-python"
+version = "0.0.0"
+description = "Python sub-project of T3, managed exclusively by uv."
+requires-python = ">=3.13"
+license = "MIT"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.9",
+  "mypy>=1.14",
+]
+
+[tool.uv]
+# uv is the only sanctioned Python package manager (docs/STANDARDS.md).
+prerelease = "disallow"
+
+[build-system]
+requires = ["uv_build>=0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
