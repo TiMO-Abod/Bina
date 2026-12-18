@@ -50,6 +50,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Node 22 (maintenance LTS) added to the CI matrix; coverage uploads to
+  Codecov; `next` npm channel via manual prerelease dispatch; `SUPPORT.md`,
+  discussion templates, `REUSE.toml`-backed licensing and an Allstar config
+  (activates once the app is installed).
 - Git workflow governance: branch naming (`<type>/<slug>`) enforced in CI,
   worktree/fork guidance, DCO + signing everywhere; repository labels, release
   milestones, and a welcome announcement discussion.

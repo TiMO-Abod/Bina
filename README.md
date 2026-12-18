@@ -6,6 +6,7 @@
 [![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/projects/18318)
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
+[![Codecov](https://codecov.io/gh/TiMO-Abod/T3/graph/badge.svg)](https://codecov.io/gh/TiMO-Abod/T3)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -28,7 +29,7 @@ tokens) and is gated by the `NPM_PUBLISH` repository variable; see
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) `>=24` (CI and `.node-version` use Node 26)
+- [Node.js](https://nodejs.org/) `>=22.18` (CI tests Node 22/24/26; `.node-version` pins Node 26)
 - [pnpm](https://pnpm.io/) `12.29.0` (pinned through `packageManager`; pnpm
   downloads the exact version automatically)
 
@@ -134,9 +135,10 @@ See [docs/TOOLING.md](docs/TOOLING.md) for the full tooling rationale and
 comparisons, and [docs/STANDARDS.md](docs/STANDARDS.md) for the development
 contract.
 
-## Contributing
+## Contributing & Support
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as
+See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[SUPPORT.md](SUPPORT.md). Please report security issues privately as
 described in [SECURITY.md](SECURITY.md).
 
 ## License

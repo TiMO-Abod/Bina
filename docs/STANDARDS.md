@@ -41,9 +41,9 @@ the same pull request.
   signed commits required, and code scanning merge protection (CodeQL blocks
   error-level alerts and security alerts of high/critical severity).
 - Required checks on `main`:
-  - `Node / TypeScript (24)` and `Node / TypeScript (26)` — the full gate
-    (Biome, typecheck, docs lint + spellcheck, Knip, coverage, build, audit,
-    PR title) on both Node LTS and current
+  - `Node / TypeScript (22)`, `(24)` and `(26)` — the full gate (Biome,
+    typecheck, docs lint + spellcheck, Knip, coverage, build, audit, PR
+    title) on Node maintenance LTS, LTS and current
   - `Actions / actionlint`
   - `Actions / zizmor`
   - `Security / Dependency review`
@@ -80,6 +80,9 @@ the same pull request.
   (Announcements).
 
 ## Code and tests
+
+- **Support channels**: questions in Discussions `Q&A`, ideas in `Ideas`,
+  security privately via SECURITY.md (see [SUPPORT.md](../SUPPORT.md)).
 
 - Runtime source lives in `src/`; tests are `src/**/*.test.ts` and run with
   Node's built-in test runner.
@@ -217,8 +220,10 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
    and is published after explicit approval on npmjs.com. npm records the
    build provenance on the package page.
 
-- `dist-tags` policy: `latest` for stable releases; pre-releases (when used)
-  are published under `next` via release-please prerelease configuration.
+- `dist-tags` policy: `latest` for stable releases; the `next` channel is
+  served by the manual `Publish / npm (next)` job (`workflow_dispatch` with a
+  prerelease suffix, e.g. `0.3.0-beta.1`) — published with provenance and
+  never touching `latest`.
 - Deprecations: `npm deprecate @timo-abod/t3@<version> "<reason>"` with a
   matching entry in `CHANGELOG.md`.
 - The package payload is limited to `dist/` (declarations + JS); tests,
