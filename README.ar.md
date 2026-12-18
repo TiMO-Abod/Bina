@@ -3,7 +3,7 @@
 
 [![CI](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql)
-[![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/en/projects/18318/gold)
+[![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18368/badge)](https://www.bestpractices.dev/en/projects/18318/gold)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/Bina/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina)
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/Bina)](https://api.reuse.software/info/github.com/TiMO-Abod/Bina)
 [![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://img.shields.io/npm/v/@timo-abod/bina)
