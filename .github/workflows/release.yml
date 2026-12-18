@@ -213,10 +213,10 @@ jobs:
       - name: Install oras (pinned, checksum-verified)
         shell: bash
         run: |
-          curl -sSL --fail -o oras.tgz "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_linux_amd64.tar.gz"
+          curl -sSL --fail -o oras_1.5.0_linux_amd64.tar.gz "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_linux_amd64.tar.gz"
           curl -sSL --fail -o oras-checksums.txt "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_checksums.txt"
           grep "oras_1.5.0_linux_amd64.tar.gz$" oras-checksums.txt | sha256sum -c -
-          tar -xzf oras.tgz oras
+          tar -xzf oras_1.5.0_linux_amd64.tar.gz oras
           sudo mv oras /usr/local/bin/oras
           oras version
 
