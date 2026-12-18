@@ -17,12 +17,41 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Created in [T3 Code](https://t3.codes).
+Created in [T3 Code](https://t3.codes). Available in
+[العربية](README.ar.md) (English is canonical).
 
 T3 is a TypeScript workspace scaffolded with **pnpm 12**, **Biome 2**, and
 **Node.js 26** (TypeScript type stripping + built-in test runner). Every change
 to `main` goes through a pull request and must pass quality, security, and
 dependency checks.
+
+## Contents
+
+[Install](#install-as-a-package-after-publishing) ·
+[Requirements](#requirements) ·
+[Quick start](#quick-start) ·
+[Scripts](#scripts) ·
+[Project structure](#project-structure) ·
+[Quality and security](#quality-and-security-defaults) ·
+[Adopting T3](#adopting-t3-in-your-environment) ·
+[Contributing & Support](#contributing--support)
+
+Deeper reading: [Architecture](docs/ARCHITECTURE.md) ·
+[Glossary](docs/GLOSSARY.md) · [Roadmap](ROADMAP.md) ·
+[Resources](docs/RESOURCES.md) · [ADRs](docs/adr/) ·
+[Design-doc template](docs/templates/design-doc.md) ·
+[Release walkthrough](examples/release-0.4.3-walkthrough.md)
+
+## Adopting T3 in your environment
+
+Fork or copy the repository, keep the workflows and ruleset, swap `src/` for
+your code. Time-boxed path:
+
+| Horizon         | Do                                                                                                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Short (~1 h)    | Clone, run `pnpm verify`, read the [architecture](docs/ARCHITECTURE.md) and the [glossary](docs/GLOSSARY.md).                                                                                                                                 |
+| Medium (~1 day) | Register the Trusted Publisher on npmjs, set `NPM_PUBLISH=true`, configure branch protection, add your second maintainer to `.github/CODEOWNERS` and the ruleset review count.                                                                |
+| Long (a week)   | Activate the dormant templates you need (see [STANDARDS.md](docs/STANDARDS.md) "Multi-ecosystem package managers"), run the [release walkthrough](examples/release-0.4.3-walkthrough.md) once end to end, and record your deviations as ADRs. |
 
 ## Install as a package (after publishing)
 
