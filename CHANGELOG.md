@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/TiMO-Abod/T3/compare/v0.2.2...v0.3.0) (2026-12-18)
+
+
+### Features
+
+* **coverage:** self-hosted coverage badge from release assets ([#38](https://github.com/TiMO-Abod/T3/issues/38)) ([7634413](https://github.com/TiMO-Abod/T3/commit/76344133839d0cb3cfc154269e96f63c6f554f29))
+* **release:** publish SBOM + attestations to GHCR ([#41](https://github.com/TiMO-Abod/T3/issues/41)) ([37f8616](https://github.com/TiMO-Abod/T3/commit/37f8616ebccc8d2098a4e98a4983ff059c8d158f))
+
+
+### Bug Fixes
+
+* **ci:** remove codecov upload (self-hosted badge covers it) ([#46](https://github.com/TiMO-Abod/T3/issues/46)) ([f5fd9ec](https://github.com/TiMO-Abod/T3/commit/f5fd9ecb71f17c378a895bb93cff141eef37969a))
+* **coverage:** authenticate branch push with token url ([#43](https://github.com/TiMO-Abod/T3/issues/43)) ([9cbafe9](https://github.com/TiMO-Abod/T3/commit/9cbafe99be78a4ef988c690da4b05d8fd5012909))
+* **coverage:** serve badge from raw coverage branch (shields-safe) ([#42](https://github.com/TiMO-Abod/T3/issues/42)) ([ca10e95](https://github.com/TiMO-Abod/T3/commit/ca10e9526558b951ead704cf3f735f090f585a1a))
+* **npm:** scope publish job to releases; dispatch uses next ([#44](https://github.com/TiMO-Abod/T3/issues/44)) ([e9cf2f5](https://github.com/TiMO-Abod/T3/commit/e9cf2f50aedd58eb2868271755cfc9c0dd7a0521))
+
 ## [0.2.2](https://github.com/TiMO-Abod/T3/compare/v0.2.1...v0.2.2) (2026-12-18)
 
 

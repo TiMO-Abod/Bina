@@ -1,7 +1,7 @@
 {
   "name": "@timo-abod/t3",
-  "version": "0.2.2",
-  "description": "T3 \u2014 TiMO-Abod workspace.",
+  "version": "0.3.0",
+  "description": "T3 — TiMO-Abod workspace.",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
