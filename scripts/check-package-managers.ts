@@ -46,6 +46,7 @@ const record = (ecosystem: string, ok: boolean, detail: string): void => {
   const pnpmFiles = has("pnpm-lock.yaml") && has("pnpm-workspace.yaml")
   const rivals: Array<[string, string]> = [
     ["package-lock.json", "npm"],
+    ["npm-shrinkwrap.json", "npm shrinkwrap"],
     ["yarn.lock", "Yarn"],
     ["bun.lockb", "Bun"],
     ["bun.lock", "Bun"],
