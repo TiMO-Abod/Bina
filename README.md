@@ -7,6 +7,12 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/projects/18318)
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
 [![coverage](https://img.shields.io/endpoint?url=https://github.com/TiMO-Abod/T3/releases/latest/download/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/T3/releases)
+[![npm version](https://img.shields.io/npm/v/@timo-abod/t3?logo=npm)](https://www.npmjs.com/package/@timo-abod/t3)
+[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/t3)](https://www.npmjs.com/package/@timo-abod/t3)
+[![node](https://img.shields.io/node/v/%40timo-abod%2Ft3)](https://nodejs.org/)
+[![Baseline](https://www.bestpractices.dev/projects/18318/baseline)](https://www.bestpractices.dev/projects/18318)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow)](https://www.conventionalcommits.org/)
+[![Keep a Changelog](https://img.shields.io/badge/Keep%20a%20Changelog-1.1.0-purple)](https://keepachangelog.com/en/1.1.0/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
