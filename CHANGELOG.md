@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0](https://github.com/TiMO-Abod/Bina/compare/v0.4.3...v1.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename to Bina, relicense Apache-2.0 ([#68](https://github.com/TiMO-Abod/Bina/issues/68))
+
+### Features
+
+* rename to Bina, relicense Apache-2.0 ([#68](https://github.com/TiMO-Abod/Bina/issues/68)) ([9a3d4ea](https://github.com/TiMO-Abod/Bina/commit/9a3d4ea7a75c68ecaef7c13b6770c8782337a08b))
+
 ## [0.4.3](https://github.com/TiMO-Abod/T3/compare/v0.4.2...v0.4.3) (2026-12-18)
 
 
