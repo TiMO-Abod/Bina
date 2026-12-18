@@ -222,8 +222,12 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
 
 - `dist-tags` policy: `latest` for stable releases; the `next` channel is
   served by the manual `Publish / npm (next)` job (`workflow_dispatch` with a
-  prerelease suffix, e.g. `0.3.0-beta.1`) — published with provenance and
+  prerelease suffix, e.g. `0.2.2-beta.1`) — published with provenance and
   never touching `latest`.
+- Known npm CLI quirk (validated 2026-12-18): OIDC publishes **succeed** (the
+  version lands with its provenance statement) but the CLI may retry the PUT
+  and exit red with `You cannot publish over the previously published
+  versions`. Check the registry before treating a red publish run as failed.
 - Deprecations: `npm deprecate @timo-abod/t3@<version> "<reason>"` with a
   matching entry in `CHANGELOG.md`.
 - The package payload is limited to `dist/` (declarations + JS); tests,
