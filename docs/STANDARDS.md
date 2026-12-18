@@ -1,6 +1,6 @@
 # Engineering standards
 
-This document is the contract for how T3 is developed, reviewed, secured and
+This document is the contract for how Bina is developed, reviewed, secured and
 released. It complements [docs/TOOLING.md](TOOLING.md), which records the
 tooling research and comparisons. When a standard changes, update this file in
 the same pull request.
@@ -148,7 +148,7 @@ the same pull request.
 
 ## Multi-ecosystem package managers
 
-T3 is a TypeScript project, but `templates/` makes further ecosystems
+Bina is a TypeScript project, but `templates/` makes further ecosystems
 available as dormant templates: a template is inert until copied into the
 repository, and copying it activates both the ecosystem and its policy. The
 policy is enforced in CI by `scripts/check-package-managers.ts` (job
@@ -242,7 +242,7 @@ and `docs` commits do not create releases.
 5. `.github/workflows/release.yml` then verifies the tagged tree, builds,
    generates a CycloneDX SBOM from `pnpm-lock.yaml`, attests build provenance
    and the SBOM (verify with `gh attestation verify <artifact>
-   --repo TiMO-Abod/T3`), and uploads `dist-<tag>.zip` and the SBOM as release
+   --repo TiMO-Abod/Bina`), and uploads `dist-<tag>.zip` and the SBOM as release
    assets.
 
 Manually created tags must be signed (`git tag -s`); release-please creates
@@ -258,12 +258,12 @@ guarantee.
 
 ## Publishing to npm
 
-The package `@timo-abod/t3` publishes from release tags using npm **Trusted
+The package `@timo-abod/bina` publishes from release tags using npm **Trusted
 Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
 
-1. One-time setup on npmjs.com: open the package page for `@timo-abod/t3` and
+1. One-time setup on npmjs.com: open the package page for `@timo-abod/bina` and
    configure a **Trusted Publisher** pointing at GitHub repository
-   `TiMO-Abod/T3`, workflow `release.yml`, filename `release.yml`. The
+   `TiMO-Abod/Bina`, workflow `release.yml`, filename `release.yml`. The
    filename must match **exactly** (case-sensitive, correctly spelled): a
    typo such as `realse.yaml` makes every OIDC publish fail with an
    untrusted-workflow error (caught and corrected 2026-12-18).
@@ -277,7 +277,7 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
    so approving an older staged version after a newer one overwrites
    `latest` (validated 2026-12-18, when approving a stale staged version
    demoted `latest` from `0.4.0` back to `0.3.0`). Verify
-   `npm view @timo-abod/t3 dist-tags` after every approval.
+   `npm view @timo-abod/bina dist-tags` after every approval.
 
 - `dist-tags` policy: `latest` for stable releases; the `next` channel is
   served by the manual `Publish / npm (next)` job (`workflow_dispatch` with a
@@ -287,7 +287,7 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
   version lands with its provenance statement) but the CLI may retry the PUT
   and exit red with `You cannot publish over the previously published
   versions`. Check the registry before treating a red publish run as failed.
-- Deprecations: `npm deprecate @timo-abod/t3@<version> "<reason>"` with a
+- Deprecations: `npm deprecate @timo-abod/bina@<version> "<reason>"` with a
   matching entry in `CHANGELOG.md`.
 - The package payload is limited to `dist/` (declarations + JS); tests,
   scripts and docs stay out of the tarball.

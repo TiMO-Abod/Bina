@@ -1,9 +1,9 @@
 # Glossary
 
-Every term T3 uses that a new contributor (or a new environment) is likely to
+Every term Bina uses that a new contributor (or a new environment) is likely to
 meet, with where it applies here.
 
-| Term                                  | What it means                                                                                                      | Where T3 uses it                                                                      |
+| Term                                  | What it means                                                                                                      | Where Bina uses it                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | ADR (Architecture Decision Record)    | A short document recording one design decision, its context and consequences.                                      | `docs/adr/0000`–`0008`; one per significant tool or policy change.                    |
 | Attestations (`.intoto.jsonl`)        | Signed in-toto statements linking build artifacts to their provenance.                                             | Attached to every GitHub release and mirrored to GHCR.                                |

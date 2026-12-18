@@ -1,5 +1,5 @@
-// Copyright the T3 contributors.
-// SPDX-License-Identifier: MIT
+// Copyright the Bina contributors.
+// SPDX-License-Identifier: Apache-2.0
 export const CONVENTIONAL_TYPES = [
   "build",
   "chore",

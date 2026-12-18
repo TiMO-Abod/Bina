@@ -1,4 +1,4 @@
-module github.com/TiMO-Abod/t3-go
+module github.com/TiMO-Abod/bina-go
 
 go 1.23
 

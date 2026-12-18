@@ -1,4 +1,4 @@
-# t3-go
+# bina-go
 
 Go sub-project managed by **go modules**.
 

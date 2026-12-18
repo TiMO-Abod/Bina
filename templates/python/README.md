@@ -1,4 +1,4 @@
-# t3-python
+# bina-python
 
 Python sub-project managed by **uv** (0.12+).
 

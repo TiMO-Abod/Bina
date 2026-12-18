@@ -315,7 +315,7 @@ wheels = [
 ]
 
 [[package]]
-name = "t3-python"
+name = "bina-python"
 version = "0.0.0"
 source = { editable = "." }
 

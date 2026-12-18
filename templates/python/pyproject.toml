@@ -1,11 +1,11 @@
-# Copyright the T3 contributors.
-# SPDX-License-Identifier: MIT
+# Copyright the Bina contributors.
+# SPDX-License-Identifier: Apache-2.0
 [project]
-name = "t3-python"
+name = "bina-python"
 version = "0.0.0"
-description = "Python sub-project of T3, managed exclusively by uv."
+description = "Python sub-project of Bina, managed exclusively by uv."
 requires-python = ">=3.13"
-license = "MIT"
+license = "Apache-2.0"
 
 [dependency-groups]
 dev = [

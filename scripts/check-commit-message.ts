@@ -1,5 +1,5 @@
-// Copyright the T3 contributors.
-// SPDX-License-Identifier: MIT
+// Copyright the Bina contributors.
+// SPDX-License-Identifier: Apache-2.0
 import { readFileSync } from "node:fs"
 import { COMMIT_FORMAT_HELP, isConventionalCommitMessage } from "../src/conventional.ts"
 

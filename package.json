@@ -1,7 +1,7 @@
 {
-  "name": "@timo-abod/t3",
+  "name": "@timo-abod/bina",
   "version": "0.4.3",
-  "description": "T3 — TiMO-Abod workspace.",
+  "description": "Bina — TiMO-Abod workspace.",
   "type": "module",
   "main": "./dist/index.js",
   "packageManager": "pnpm@12.29.0",
@@ -37,7 +37,7 @@
     "markdownlint-cli2": "catalog:",
     "typescript": "catalog:"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "files": [
     "dist"
   ],
@@ -51,12 +51,12 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TiMO-Abod/T3.git"
+    "url": "git+https://github.com/TiMO-Abod/Bina.git"
   },
   "bugs": {
-    "url": "https://github.com/TiMO-Abod/T3/issues"
+    "url": "https://github.com/TiMO-Abod/Bina/issues"
   },
-  "homepage": "https://github.com/TiMO-Abod/T3#readme",
+  "homepage": "https://github.com/TiMO-Abod/Bina#readme",
   "keywords": [
     "typescript",
     "workspace",

@@ -1,6 +1,6 @@
 # Roadmap
 
-What T3 intends to do — and explicitly not do — for the coming year. Merged
+What Bina intends to do — and explicitly not do — for the coming year. Merged
 work is tracked in [CHANGELOG.md](../CHANGELOG.md); decisions in
 [docs/adr/](adr/).
 
@@ -42,7 +42,7 @@ work is tracked in [CHANGELOG.md](../CHANGELOG.md); decisions in
 
 ## Not doing
 
-- Turning T3 into a product (CLI, framework, or hosted service) — it stays a
+- Turning Bina into a product (CLI, framework, or hosted service) — it stays a
   base repository.
 - Hosting any infrastructure of its own; everything rides on GitHub, npm and
   GHCR with documented failure modes.
