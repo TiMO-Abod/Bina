@@ -187,7 +187,7 @@ jobs:
 
   oci-sbom:
     name: Publish / OCI (SBOM + attestations to GHCR)
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: artifacts
@@ -196,6 +196,15 @@ jobs:
     env:
       GHCR: ghcr.io/timo-abod/t3
     steps:
+      - name: Resolve tag
+        shell: bash
+        run: |
+          if [[ -z "$TAG" ]]; then
+            TAG="v$(node -p "require('./package.json').version")"
+            echo "TAG=$TAG" >> "$GITHUB_ENV"
+          fi
+          echo "tag: $TAG"
+
       - name: Install oras (pinned, checksum-verified)
         shell: bash
         run: |
