@@ -30,6 +30,17 @@ dependency checks.
 npm install @timo-abod/t3
 ```
 
+Then import it:
+
+```ts
+import { APP_NAME } from "@timo-abod/t3"
+
+console.log(APP_NAME) // "T3"
+```
+
+The package is ESM-only (`type: "module"`) with shipped TypeScript
+declarations (`exports["."].types`); Node.js `>=22.18` is required.
+
 Publishing uses npm **Trusted Publishing** (OIDC provenance, no long-lived
 tokens) and is gated by the `NPM_PUBLISH` repository variable; see
 [docs/STANDARDS.md](docs/STANDARDS.md).
