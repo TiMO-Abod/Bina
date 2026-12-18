@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1](https://github.com/TiMO-Abod/T3/compare/v0.2.0...v0.2.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **release:** robust bundle upload and dispatchable npm publish ([#30](https://github.com/TiMO-Abod/T3/issues/30)) ([36b5605](https://github.com/TiMO-Abod/T3/commit/36b560546a243949ed167cc54e83640ef4410ab1))
+
 ## [0.2.0](https://github.com/TiMO-Abod/T3/compare/v0.1.0...v0.2.0) (2026-12-17)
 
 
