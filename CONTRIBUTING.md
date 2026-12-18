@@ -16,7 +16,9 @@ pnpm install   # installs dependencies and Lefthook Git hooks
 
 ## Development workflow
 
-1. Create a branch: `git switch -c feat/short-description`.
+1. Create a branch: `git switch -c feat/short-description` — branch names
+   must match `<type>/<slug>` (validated in CI); for parallel work use
+   `git worktree add ../t3-lane feat/my-task`.
 2. Make your change and add tests under `src/` (`*.test.ts`).
 3. Run the full local gate:
 

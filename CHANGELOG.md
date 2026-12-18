@@ -42,6 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Git workflow governance: branch naming (`<type>/<slug>`) enforced in CI,
+  worktree/fork guidance, DCO + signing everywhere; repository labels, release
+  milestones, and a welcome announcement discussion.
 - REUSE badge (API verified: compliant).
 - `LICENSES/MIT.txt` added for full REUSE v3.3 compliance.
 - Release workflow uploads the Sigstore attestation bundles (`.intoto.jsonl`)
