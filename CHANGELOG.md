@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/TiMO-Abod/T3/compare/v0.3.0...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* **governance:** multi-ecosystem package-manager policy ([#56](https://github.com/TiMO-Abod/T3/issues/56)) ([061f040](https://github.com/TiMO-Abod/T3/commit/061f0406313c518e4d9322e39a9ed3035b64cb38))
+* **release:** OCI SBOM job runs on dispatch ([#49](https://github.com/TiMO-Abod/T3/issues/49)) ([9712567](https://github.com/TiMO-Abod/T3/commit/9712567d7e150151429779a31cc3a2ae6ae5f9b2))
+
+
+### Bug Fixes
+
+* **release:** anchor oras checksum grep to tarball filename ([#51](https://github.com/TiMO-Abod/T3/issues/51)) ([270c7ba](https://github.com/TiMO-Abod/T3/commit/270c7bac827ef034582900e942ad0a751e18df9a))
+* **release:** checkout in OCI job for version resolution ([#50](https://github.com/TiMO-Abod/T3/issues/50)) ([8dc1fc6](https://github.com/TiMO-Abod/T3/commit/8dc1fc6c8dc832785de13197cf5b4601cb9abca6))
+* **release:** oras attach requires --artifact-type flag ([#53](https://github.com/TiMO-Abod/T3/issues/53)) ([d5d60f3](https://github.com/TiMO-Abod/T3/commit/d5d60f30af0ffdea33946a720d2d9491ff89304f))
+* **release:** save oras tarball with upstream filename ([#52](https://github.com/TiMO-Abod/T3/issues/52)) ([bae2879](https://github.com/TiMO-Abod/T3/commit/bae287966ddc36b5ae6b4c91ed93809a5acc2970))
+* **release:** verify oras tarball against upstream checksums ([#47](https://github.com/TiMO-Abod/T3/issues/47)) ([a0463e3](https://github.com/TiMO-Abod/T3/commit/a0463e3523638c5f78570fb8d3f8639b2ddca4ea))
+
 ## [0.3.0](https://github.com/TiMO-Abod/T3/compare/v0.2.2...v0.3.0) (2026-12-18)
 
 
