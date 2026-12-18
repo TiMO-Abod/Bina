@@ -63,6 +63,19 @@ jobs:
           node -e "fs=require('fs'); fs.writeFileSync('coverage-summary.json', JSON.stringify({schemaVersion:1,label:'coverage',message:process.argv[1]+'%',color:process.argv[1]==='100'?'brightgreen':(Number(process.argv[1])>=90?'yellowgreen':'yellow')}))" "$pct"
           echo "COVERAGE_PCT=$pct" >> "$GITHUB_ENV"
 
+      - name: Publish coverage badge to the coverage branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage-summary.json
+          if git diff --cached --quiet; then
+            echo "coverage-summary.json unchanged"
+          else
+            git commit -m "chore(coverage): update [skip ci]"
+            git push origin HEAD:coverage --force
+          fi
+
       - name: Generate SBOM (CycloneDX from pnpm-lock.yaml)
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
