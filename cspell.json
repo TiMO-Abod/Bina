@@ -45,6 +45,7 @@
     "markdownlint",
     "minimumReleaseAge",
     "nullglob",
+    "oras",
     "pathspec",
     "pipenv",
     "pmpm",
