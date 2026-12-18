@@ -145,7 +145,7 @@ jobs:
           require-lockfile: true
 
       - name: Stage publish to npm with provenance
-        run: npm stage publish --provenance --access public
+        run: npm stage publish --provenance --access public --tag latest
 
   publish-next:
     name: Publish / npm (next)
