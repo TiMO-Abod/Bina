@@ -21,6 +21,11 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# Python (uv) — template artifacts, never committed
+.venv/
+__pycache__/
+*.py[cod]
+
 # Editors / OS
 .idea/
 .vscode/*

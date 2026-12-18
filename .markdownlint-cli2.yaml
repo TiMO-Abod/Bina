@@ -7,4 +7,5 @@ config:
 globs:
   - "**/*.md"
   - "!node_modules/**"
+  - "!**/.venv/**"
   - "!CHANGELOG.md"

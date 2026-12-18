@@ -33,5 +33,10 @@ jobs:
           license-check: true
           # cspell bundles data dictionaries whose content licenses (WTFPL,
           # CC-BY-SA-4.0, PSF-2.0) govern the data, not our distribution.
-          allow-dependencies-licenses: "pkg:npm/@cspell/dict-django, pkg:npm/@cspell/dict-en-common-misspellings, pkg:npm/argparse"
+          # Dev-only Python template tooling: pathspec (mypy transitive,
+          # MPL-2.0) and typing-extensions (mypy, Python-2.0.1) live in the
+          # dormant templates/python project and are never runtime code of
+          # this TypeScript repository. The license allowlist itself stays
+          # unchanged.
+          allow-dependencies-licenses: "pkg:npm/@cspell/dict-django, pkg:npm/@cspell/dict-en-common-misspellings, pkg:npm/argparse, pkg:pypi/pathspec, pkg:pypi/typing-extensions"
           allow-licenses: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BlueOak-1.0.0, CC0-1.0, ISC, MIT, Unlicense

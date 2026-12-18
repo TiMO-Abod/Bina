@@ -120,7 +120,11 @@ the same pull request.
   in runtime, development or unknown scopes. Licenses are restricted to a
   permissive allowlist: `0BSD`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`,
   `BlueOak-1.0.0`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`. Adding a dependency
-  under another license requires an explicit policy change.
+  under another license requires an explicit policy change. Dev-only tooling
+  of the dormant Python template is exempted per package with documented
+  rationale (`allow-dependencies-licenses`: `pkg:pypi/pathspec` MPL-2.0,
+  `pkg:pypi/typing-extensions` Python-2.0.1); the allowlist itself stays
+  unchanged.
 - Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC), groups
   updates, and applies a 7-day cooldown (`default-days: 7`) so new releases age
   before a version-update PR is opened.
@@ -139,6 +143,51 @@ the same pull request.
   passes (`.github/workflows/dependabot-auto-merge.yml`); grouped updates and
   major bumps stay manual. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
+
+## Multi-ecosystem package managers
+
+T3 is a TypeScript project, but `templates/` makes further ecosystems
+available as dormant templates: a template is inert until copied into the
+repository, and copying it activates both the ecosystem and its policy. The
+policy is enforced in CI by `scripts/check-package-managers.ts` (job
+`Governance / Package managers`), which fails the build when a mandated file
+is missing or a rival manager's manifest appears:
+
+| Ecosystem               | Mandated manager | Forbidden rivals                       | Lockfile       |
+| ----------------------- | ---------------- | -------------------------------------- | -------------- |
+| TypeScript / JavaScript | pnpm             | npm (`package-lock.json`), Yarn, Bun   | pnpm-lock.yaml |
+| Python                  | uv               | pip, pipenv, poetry, legacy `setup.py` | uv.lock        |
+| Rust                    | cargo            | third-party module managers            | Cargo.lock     |
+| Go                      | go modules       | third-party module managers            | go.sum         |
+
+Each manager is governed by its own characteristics:
+
+- **pnpm** resolves and installs with content-addressable storage and enforces
+  the supply-chain policies listed under "Dependencies and supply chain";
+  publishing goes through Trusted Publishing (OIDC) with the staged-release
+  gate described in "Publishing to npm".
+- **uv** pins the interpreter in `.python-version`, keeps `uv.lock` with
+  SHA-256 verification, disallows pre-releases, and is audited with
+  `pip-audit` against an export of the lock
+  (`uv export --format requirements-txt | pip-audit`).
+- **cargo** pins the toolchain in `rust-toolchain.toml`; builds run with
+  `--locked`, and `cargo audit` (RustSec) plus `cargo deny` gate any publish.
+- **go** verifies module checksums from `go.sum` on every build, is scanned
+  with `govulncheck ./...`, and may use `replace` directives only with a
+  reviewed justification in the PR.
+
+Activation rules:
+
+- The lockfile is committed and updated atomically with any manifest change:
+  `pnpm install --lockfile-only`, `uv lock`, `go get`; `Cargo.lock` appears on
+  the first build and is committed from then on.
+- Resolution is reproducible: `pnpm install --frozen-lockfile`, `uv sync
+  --frozen`, `cargo build --locked`, `go mod verify`.
+
+Template verification performed before merging: `uv lock`, `uv sync --frozen`
+and `uv run pytest` pass in `templates/python`; `go mod verify` passes in
+`templates/go`; the checker passes on the repository root and fails (exit 1)
+on fixtures with a rival npm, pip, go-replace or lockless rust manifest.
 
 ## GitHub Actions security
 
