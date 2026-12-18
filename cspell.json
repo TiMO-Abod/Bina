@@ -53,6 +53,7 @@
     "purl",
     "pypi",
     "pytest",
+    "realse",
     "signingkey",
     "subdependencies",
     "subdependency",

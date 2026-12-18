@@ -261,13 +261,21 @@ Publishing** (OIDC provenance — no long-lived `NPM_TOKEN`):
 
 1. One-time setup on npmjs.com: open the package page for `@timo-abod/t3` and
    configure a **Trusted Publisher** pointing at GitHub repository
-   `TiMO-Abod/T3`, workflow `release.yml`, filename `release.yml`.
+   `TiMO-Abod/T3`, workflow `release.yml`, filename `release.yml`. The
+   filename must match **exactly** (case-sensitive, correctly spelled): a
+   typo such as `realse.yaml` makes every OIDC publish fail with an
+   untrusted-workflow error (caught and corrected 2026-12-18).
 2. Set the repository variable `NPM_PUBLISH=true` (Settings → Variables →
    Actions) to enable the `Publish / npm` job in `.github/workflows/release.yml`.
 3. Each release stages the version with `npm stage publish --provenance
    --access public`; the staged version appears under npm "Staged Packages"
    and is published after explicit approval on npmjs.com. npm records the
-   build provenance on the package page.
+   build provenance on the package page. Approve staged versions promptly
+   and discard stale ones: every approval publishes with the `latest` tag,
+   so approving an older staged version after a newer one overwrites
+   `latest` (validated 2026-12-18, when approving a stale staged version
+   demoted `latest` from `0.4.0` back to `0.3.0`). Verify
+   `npm view @timo-abod/t3 dist-tags` after every approval.
 
 - `dist-tags` policy: `latest` for stable releases; the `next` channel is
   served by the manual `Publish / npm (next)` job (`workflow_dispatch` with a
