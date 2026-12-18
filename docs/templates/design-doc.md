@@ -19,6 +19,13 @@ What is the current state, and what problem forces a change? Link the evidence
 
 - Explicitly out of scope items, so scope creep has something to point at.
 
+## Estimate
+
+The back-of-envelope step: expected CI wall time (name the checks that will
+run), blast radius on `main` protection (which ruleset parameters), rollout
+cost and rollback cost. A change you cannot estimate is a change you cannot
+review.
+
 ## Design
 
 The proposal. Include a Mermaid diagram when flow or components change:
