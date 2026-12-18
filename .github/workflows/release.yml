@@ -80,11 +80,18 @@ jobs:
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" "$ARTIFACT" sbom.cdx.json ./*.intoto.jsonl --clobber --repo TiMO-Abod/T3
+        shell: bash
+        run: |
+          shopt -s nullglob
+          args=("$TAG" "$ARTIFACT" sbom.cdx.json --clobber)
+          for bundle in ./*.intoto.jsonl; do
+            args+=("$bundle")
+          done
+          gh release upload "${args[@]}" --repo TiMO-Abod/T3
 
   publish:
     name: Publish / npm
-    if: github.event_name == 'release' && vars.NPM_PUBLISH == 'true'
+    if: vars.NPM_PUBLISH == 'true' && (github.event_name == 'release' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: artifacts
