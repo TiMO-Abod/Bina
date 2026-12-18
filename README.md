@@ -5,6 +5,12 @@
 [![CI](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/projects/18318)
+<!-- Gold badge: uncomment once the gold level is awarded at
+     https://www.bestpractices.dev/en/projects/18318 (criteria answers are
+     edited at /en/projects/18318/edit; see docs/GOVERNANCE.md "Second
+     maintainer activation"). The badge image renders the earned level only.
+[![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/projects/18318)
+-->
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
 [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TiMO-Abod/T3/coverage/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md)
 [![npm version](https://img.shields.io/npm/v/@timo-abod/t3?logo=npm)](https://www.npmjs.com/package/@timo-abod/t3)
