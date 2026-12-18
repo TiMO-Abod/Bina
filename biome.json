@@ -7,7 +7,8 @@
     "defaultBranch": "main"
   },
   "files": {
-    "ignoreUnknown": true
+    "ignoreUnknown": true,
+    "includes": ["**", "!**/*.svg", "!assets/social-preview.svg"]
   },
   "formatter": {
     "enabled": true,
@@ -52,6 +53,15 @@
     {
       "includes": ["CHANGELOG.md"],
       "formatter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["**/*.svg"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
         "enabled": false
       }
     }
