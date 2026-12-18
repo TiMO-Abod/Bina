@@ -74,6 +74,7 @@ jobs:
       - name: Download attestation bundles
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: gh attestation download "$ARTIFACT" --repo TiMO-Abod/T3
 
       - name: Upload artifacts to the release
@@ -84,8 +85,12 @@ jobs:
         run: |
           shopt -s nullglob
           args=("$TAG" "$ARTIFACT" sbom.cdx.json --clobber)
-          for bundle in ./*.intoto.jsonl; do
-            args+=("$bundle")
+          i=0
+          for bundle in ./sha256:*.jsonl; do
+            target="attestations-${TAG}-${i}.intoto.jsonl"
+            cp "$bundle" "$target"
+            args+=("$target")
+            i=$((i+1))
           done
           gh release upload "${args[@]}" --repo TiMO-Abod/T3
 
