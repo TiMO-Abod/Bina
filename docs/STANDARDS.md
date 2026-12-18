@@ -120,7 +120,11 @@ the same pull request.
   in runtime, development or unknown scopes. Licenses are restricted to a
   permissive allowlist: `0BSD`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`,
   `BlueOak-1.0.0`, `CC0-1.0`, `ISC`, `MIT`, `Unlicense`. Adding a dependency
-  under another license requires an explicit policy change.
+  under another license requires an explicit policy change. Dev-only tooling
+  of the dormant Python template is exempted per package with documented
+  rationale (`allow-dependencies-licenses`: `pkg:pypi/pathspec` MPL-2.0,
+  `pkg:pypi/typing-extensions` Python-2.0.1); the allowlist itself stays
+  unchanged.
 - Dependabot checks npm and GitHub Actions weekly (Monday, 06:00 UTC), groups
   updates, and applies a 7-day cooldown (`default-days: 7`) so new releases age
   before a version-update PR is opened.
