@@ -50,6 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- SBOM and attestation bundles pushed as OCI artifacts to GHCR (GitHub Packages
+  tab now reflects the project's supply-chain evidence).
 - README badge row completed: npm version/downloads, Node engines, OpenSSF Baseline,
   Conventional Commits, Keep a Changelog.
 - Node 22 (maintenance LTS) added to the CI matrix; self-hosted coverage badge

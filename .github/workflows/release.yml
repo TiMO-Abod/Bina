@@ -169,3 +169,39 @@ jobs:
 
       - name: Publish to npm with next tag
         run: npm publish --tag next --provenance --access public
+
+  oci-sbom:
+    name: Publish / OCI (SBOM + attestations to GHCR)
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: artifacts
+    permissions:
+      packages: write
+    env:
+      GHCR: ghcr.io/timo-abod/t3
+    steps:
+      - name: Install oras (pinned, integrity-checked)
+        shell: bash
+        run: |
+          curl -sSL --fail -o oras.tgz "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_linux_amd64.tar.gz"
+          echo "9e3b73ebac6ca8ea8f6585a903092ff46ea747fc  oras.tgz" > oras.sha256
+          sha256sum -c oras.sha256
+          tar -xzf oras.tgz oras
+          sudo mv oras /usr/local/bin/oras
+          oras version
+
+      - name: Download SBOM and attestation bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo TiMO-Abod/T3 --pattern "sbom.cdx.json" --pattern "*.intoto.jsonl"
+
+      - name: Push OCI artifacts to GHCR
+        shell: bash
+        run: |
+          echo "${{ github.token }}" | oras login ghcr.io -u "x" --password-stdin
+          oras push "$GHCR/sbom:$TAG" --artifact-type "application/vnd.cyclonedx+json" sbom.cdx.json:application/json
+          for bundle in ./*.intoto.jsonl; do
+            oras attach "$GHCR/sbom:$TAG" "$bundle:application/vnd.in-toto+json"
+          done
+          oras logout ghcr.io
