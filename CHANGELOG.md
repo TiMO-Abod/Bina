@@ -102,6 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Release workflow: robust attestation-bundle upload (bash nullglob; no glob failure) and
+  npm publish available via manual dispatch (validates the Trusted Publisher).
 - `CHANGELOG.md` is excluded from Biome formatting and markdownlint
   (release-please owns its style; cspell still covers it).
 - Biome accessibility finding in `assets/icon.svg` (`<title>` for the icon).
