@@ -68,6 +68,18 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: node scripts/check-pr-title.ts
 
+      - name: Validate branch name (<type>/<slug>)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          branch="${GITHUB_HEAD_REF}"
+          if [[ ! "$branch" =~ ^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)/.+ || "$branch" == release-please--* ]]; then
+            echo "Branch name '${branch}' must match '<type>/<slug>' (e.g. feat/add-login); release-please branches are exempt." >&2
+            echo "See docs/STANDARDS.md 'Git workflow'." >&2
+            exit 1
+          fi
+          echo "branch ok: ${branch}"
+
   actionlint:
     name: Actions / actionlint
     runs-on: ubuntu-latest

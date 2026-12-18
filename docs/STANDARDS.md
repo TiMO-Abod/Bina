@@ -53,6 +53,32 @@ the same pull request.
   pushes and all review threads must be resolved. Auto-merge is available once
   checks pass.
 
+## Git workflow
+
+- **Branches**: `<type>/<slug>` using the Conventional Commit types (e.g.
+  `feat/add-login`, `fix/parser-otp`); `release-please--*` branches are
+  exempt. Enforced by a CI check on every pull request.
+- **Commits**: atomic and small; every commit is SSH-signed
+  (`commit.gpgsign`) and carries a DCO `Signed-off-by` trailer
+  (`git commit -s`); messages follow Conventional Commits (enforced by the
+  Lefthook `commit-msg` hook and the CI PR-title check).
+- **Worktrees**: parallel work uses `git worktree` lanes (T3 Code worktrees
+  share one object store); each lane works on its own `<type>/<slug>` branch
+  and stays independent until it becomes a pull request.
+- **Forks**: outside contributors fork the repository (forking is enabled),
+  follow the same DCO + signing + naming rules, and open pull requests; pull
+  request titles are validated like commits because they become squash
+  commit subjects.
+- **Pull requests**: small and focused; must pass all required checks;
+  review threads must be resolved; auto-merge completes once requirements
+  are met.
+- **Merges**: squash-only via ruleset, linear history, the squash commit is
+  signed by GitHub's web-flow key, and the head branch is deleted on merge.
+- **Issues, labels, milestones and discussions**: work is tracked with the
+  area/status/type labels, the milestone for the next release
+  (v0.3.0/v1.0.0), and release announcements live in Discussions
+  (Announcements).
+
 ## Code and tests
 
 - Runtime source lives in `src/`; tests are `src/**/*.test.ts` and run with
