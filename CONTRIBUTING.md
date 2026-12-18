@@ -90,7 +90,7 @@ Small, low-risk tasks for new contributors (pick any and open a PR):
 - Extend `cspell.json` words for project vocabulary you use.
 - Suggest a new Gold badge item (see [docs/STANDARDS.md](docs/STANDARDS.md)).
 
-## Documentation## Documentation
+## Documentation
 
 - [docs/TOOLING.md](docs/TOOLING.md) — tool selection, features and comparisons.
 - [docs/STANDARDS.md](docs/STANDARDS.md) — commits, releases, security and
