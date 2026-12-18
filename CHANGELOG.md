@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2](https://github.com/TiMO-Abod/T3/compare/v0.4.1...v0.4.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **package:** main entrypoint + usage docs (stability 0.4.2) ([#59](https://github.com/TiMO-Abod/T3/issues/59)) ([64073a5](https://github.com/TiMO-Abod/T3/commit/64073a5c23ac436a1841e00bd13a30cfb32cbdaa))
+
 ## [0.4.1](https://github.com/TiMO-Abod/T3/compare/v0.4.0...v0.4.1) (2026-12-18)
 
 
