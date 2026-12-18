@@ -6,7 +6,7 @@
 [![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/projects/18318)
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
-[![Codecov](https://codecov.io/gh/TiMO-Abod/T3/graph/badge.svg)](https://codecov.io/gh/TiMO-Abod/T3)
+[![coverage](https://img.shields.io/endpoint?url=https://github.com/TiMO-Abod/T3/releases/latest/download/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/T3/releases)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
