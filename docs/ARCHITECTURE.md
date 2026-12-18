@@ -1,6 +1,6 @@
 # Architecture
 
-T3 is a governed TypeScript workspace that ships a hardened release pipeline.
+Bina is a governed TypeScript workspace that ships a hardened release pipeline.
 Treat this document like a system-design doc for that pipeline: it is a small
 distributed system, so it gets the same treatment — numbers first, trade-offs
 as tables, failure modes named, consistency patterns made explicit. Individual
@@ -32,7 +32,7 @@ to fail together:
 | Surface          | What it serves                        | Failure impact                                   |
 | ---------------- | ------------------------------------- | ------------------------------------------------ |
 | GitHub releases  | dist + SBOM + attestations (zip form) | Source of truth; nothing else fails              |
-| npm registry     | `@timo-abod/t3` installs              | Consumers cannot install; GHCR still serves SBOM |
+| npm registry     | `@timo-abod/bina` installs            | Consumers cannot install; GHCR still serves SBOM |
 | GHCR (`t3/sbom`) | SBOM + attestations as OCI            | SBOM unavailable; installs unaffected            |
 
 Using the nines framing from availability engineering: the _publishing_
@@ -148,7 +148,7 @@ Every major decision as a trade-off table (what was chosen, what was given up).
 The permission posture: `permissions: {}` at workflow level, then per-job
 minimum. No workflow holds a long-lived secret; `GITHUB_TOKEN` + OIDC only.
 
-## How to approach a change (the T3 framework)
+## How to approach a change (the Bina framework)
 
 The primer's interview framework, applied to a governance repository:
 

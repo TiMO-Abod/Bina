@@ -5,7 +5,7 @@
 
 ## Context
 
-T3 needs strict dependency discipline: one source of truth for versions,
+Bina needs strict dependency discipline: one source of truth for versions,
 supply-chain policies, and a workspace ready for future packages.
 
 ## Decision

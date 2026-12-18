@@ -1,6 +1,6 @@
 # Tooling guide
 
-This document records why T3 uses **pnpm 12**, **Biome 2**, **TypeScript 7**,
+This document records why Bina uses **pnpm 12**, **Biome 2**, **TypeScript 7**,
 **Node.js 26** and a small set of GitHub-native security tools, which features
 are enabled in this repository, and how the alternatives compare. It is a living
 document: update it when the toolchain changes.

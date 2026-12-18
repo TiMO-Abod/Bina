@@ -1,4 +1,4 @@
-# Contributing to T3
+# Contributing to Bina
 
 ## Prerequisites
 
@@ -9,8 +9,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/TiMO-Abod/T3.git
-cd T3
+git clone https://github.com/TiMO-Abod/Bina.git
+cd Bina
 pnpm install   # installs dependencies and Lefthook Git hooks
 ```
 
@@ -71,7 +71,7 @@ Direct pushes to `main` are blocked by the `Protect main` ruleset.
   (`<id>+<login>@users.noreply.github.com`) so signed commits verify.
 - **Developer Certificate of Origin (DCO)**: create commits with
   `git commit -s` so they carry a `Signed-off-by:` trailer asserting you are
-  legally authorized to submit the change (license remains MIT).
+  legally authorized to submit the change (license remains Apache-2.0).
 - Local Git hooks live in `lefthook.yml`; they run Biome and markdownlint on
   staged files and validate the commit message.
 - Releases are automated by release-please: merge work as usual and the

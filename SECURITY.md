@@ -12,7 +12,7 @@ Report vulnerabilities privately through GitHub's private vulnerability reportin
 
 1. Go to the repository's **Security** tab.
 2. Click **Report a vulnerability** (or open
-   <https://github.com/TiMO-Abod/T3/security/advisories/new>).
+   <https://github.com/TiMO-Abod/Bina/security/advisories/new>).
 3. Include reproduction steps, affected versions/commit, and impact.
 
 You can expect an initial acknowledgement within a few days. Please give the

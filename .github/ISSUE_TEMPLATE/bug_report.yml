@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with T3.
+description: Report a problem with Bina.
 title: "bug: "
 labels: ["bug"]
 body:

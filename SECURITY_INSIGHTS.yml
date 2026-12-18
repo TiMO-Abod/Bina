@@ -2,16 +2,16 @@ header:
   schema-version: 1.1.0
   last-updated: "2026-12-18"
   expiration-date: "2027-12-18T00:00:00.000Z"
-  project-url: https://github.com/TiMO-Abod/T3
-  project-releases: https://github.com/TiMO-Abod/T3/releases
+  project-url: https://github.com/TiMO-Abod/Bina
+  project-releases: https://github.com/TiMO-Abod/Bina/releases
   repository-status: active
   email: khethermohammedxvip@gmail.com
 project:
-  name: T3
-  homepage: https://github.com/TiMO-Abod/T3
+  name: Bina
+  homepage: https://github.com/TiMO-Abod/Bina
   repositories:
     - id: t3
-      url: https://github.com/TiMO-Abod/T3
+      url: https://github.com/TiMO-Abod/Bina
       ci-jobs:
         - name: Node / TypeScript (24) and (26)
           jobs-run-standalone: yes
@@ -21,28 +21,28 @@ project:
               upload-artifacts: yes
               comments: Biome, typecheck, Knip, 100% coverage, build, audit
         - id: t3-security
-          url: https://github.com/TiMO-Abod/T3/security
+          url: https://github.com/TiMO-Abod/Bina/security
           comments: Code scanning (CodeQL extended), secret scanning, Dependabot
   vulnerability-reporting:
     contacts:
-      - uri: https://github.com/TiMO-Abod/T3/security/advisories/new
+      - uri: https://github.com/TiMO-Abod/Bina/security/advisories/new
     comments: Private vulnerability reporting; acknowledgement within a few days (<=14)
   documentation:
-    - https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md
-    - https://github.com/TiMO-Abod/T3/blob/main/docs/TOOLING.md
+    - https://github.com/TiMO-Abod/Bina/blob/main/docs/STANDARDS.md
+    - https://github.com/TiMO-Abod/Bina/blob/main/docs/TOOLING.md
 repository:
-  url: https://github.com/TiMO-Abod/T3
+  url: https://github.com/TiMO-Abod/Bina
   status: active
   accept-vulnerability-reports: yes
-  vulnerability-reports: https://github.com/TiMO-Abod/T3/security/advisories/new
+  vulnerability-reports: https://github.com/TiMO-Abod/Bina/security/advisories/new
   security:
     contacts:
-      - uri: https://github.com/TiMO-Abod/T3/security/advisories/new
+      - uri: https://github.com/TiMO-Abod/Bina/security/advisories/new
     bug-bounty: no
 dependencies:
   third-party: true
   sbom:
-    - https://github.com/TiMO-Abod/T3/releases/download/v0.1.0/sbom.cdx.json
+    - https://github.com/TiMO-Abod/Bina/releases/download/v0.1.0/sbom.cdx.json
   dependencies-lifecycle: Weekly Dependabot (grouped, 7-day cooldown); pnpm catalog with release-age/trust policies
   environment-dependencies:
     - name: Node.js
@@ -50,22 +50,22 @@ dependencies:
       platforms: [linux, macos, windows]
 distribution:
   distribution-points:
-    - https://github.com/TiMO-Abod/T3/releases
+    - https://github.com/TiMO-Abod/Bina/releases
   packages:
     - registry: npm
-      url: https://www.npmjs.com/package/@timo-abod/t3
+      url: https://www.npmjs.com/package/@timo-abod/bina
 security-artifacts:
   self-assessment:
-    - https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md
+    - https://github.com/TiMO-Abod/Bina/blob/main/docs/STANDARDS.md
   third-party-assessment:
-    - https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3
+    - https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina
 security-testing:
   static-analysis:
-    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/ci.yml
+    - https://github.com/TiMO-Abod/Bina/blob/main/.github/workflows/ci.yml
     - comment: CodeQL extended suite (JS/TS + Actions); zizmor and actionlint for workflows
   sbom:
-    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/release.yml
+    - https://github.com/TiMO-Abod/Bina/blob/main/.github/workflows/release.yml
     - comment: CycloneDX SBOM generated from pnpm-lock.yaml and attested (Sigstore)
   dynamic-analysis:
-    - https://github.com/TiMO-Abod/T3/blob/main/.github/workflows/ci.yml
+    - https://github.com/TiMO-Abod/Bina/blob/main/.github/workflows/ci.yml
     - comment: node:test suite with 100% line/branch/function coverage thresholds

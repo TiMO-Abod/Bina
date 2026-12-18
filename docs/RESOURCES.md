@@ -1,6 +1,6 @@
 # Resources
 
-Curated external resources, grouped by what they contribute to T3. The
+Curated external resources, grouped by what they contribute to Bina. The
 documentation structure (architecture document, glossary, examples walkthrough,
 resources list) was inspired by three learning repositories:
 [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer),
@@ -20,7 +20,7 @@ curated links is what this documentation set applies to a governance repository.
 
 ## OpenSSF
 
-- [Best Practices badge](https://www.bestpractices.dev/) — T3 is at **Gold** ([project 18318](https://www.bestpractices.dev/en/projects/18318)).
+- [Best Practices badge](https://www.bestpractices.dev/) — Bina is at **Gold** ([project 18318](https://www.bestpractices.dev/en/projects/18318)).
 - [Scorecard](https://scorecard.dev/) — automated security health check; the README badge.
 - [Security Insights spec](https://github.com/ossf/security-insights-spec) — the `SECURITY_INSIGHTS.yml` schema used here.
 - [Allstar](https://github.com/ossf/allstar) — continuous policy enforcement (candidate for org-level adoption).
@@ -43,7 +43,7 @@ curated links is what this documentation set applies to a governance repository.
 
 The three inspiration repositories above are the starting point; their core
 concepts (scalability, availability, consistency, caching, queues) map onto
-T3's operating story in [docs/ARCHITECTURE.md](ARCHITECTURE.md): the release
+Bina's operating story in [docs/ARCHITECTURE.md](ARCHITECTURE.md): the release
 pipeline is a small distributed system with the same failure modes and
 mitigations (two independent registries, staged gates, attestations, retries
 with evidence).

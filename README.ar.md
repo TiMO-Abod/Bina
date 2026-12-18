@@ -1,14 +1,14 @@
 <!-- English README.md is canonical; this translation mirrors it. -->
-# T3
+# Bina
 
-[![CI](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
+[![CI](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql)
 [![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/en/projects/18318/gold)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
-[![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
-[![npm version](https://img.shields.io/npm/v/@timo-abod/t3?logo=npm)](https://img.shields.io/npm/v/@timo-abod/t3)
-[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/t3)](https://img.shields.io/npm/dm/@timo-abod/t3)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/Bina/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina)
+[![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/Bina)](https://api.reuse.software/info/github.com/TiMO-Abod/Bina)
+[![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://img.shields.io/npm/v/@timo-abod/bina)
+[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/bina)](https://img.shields.io/npm/dm/@timo-abod/bina)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 مساحة عمل TypeScript محكومة الحوكمة من TiMO-Abod: تدمج جودة الإسهام، وأمن سلسلة التوريد، وأتمتة الإصدار في سير عمل واحد قابل لإعادة الإنتاج، وتثبت كل ادعاء بأدلة CI.
 
@@ -17,15 +17,15 @@
 ## التثبيت كحزمة (بعد النشر)
 
 ````bash
-npm install @timo-abod/t3
+npm install @timo-abod/bina
 ```text
 
 ثم استوردها:
 
 ```ts
-import { APP_NAME } from "@timo-abod/t3"
+import { APP_NAME } from "@timo-abod/bina"
 
-console.log(APP_NAME) // "T3"
+console.log(APP_NAME) // "Bina"
 ```text
 
 الحزمة ESM فقط (`type: "module"`) مع تعريفات TypeScript مرفقة
@@ -43,8 +43,8 @@ console.log(APP_NAME) // "T3"
 ## البدء السريع
 
 ```bash
-git clone https://github.com/TiMO-Abod/T3.git
-cd T3
+git clone https://github.com/TiMO-Abod/Bina.git
+cd Bina
 pnpm install        # يثبّت الاعتماديات ويهيئ خطافات Git المحلية
 pnpm verify         # فحص كامل: تنسيق، أنواع، وثائق، تغطية 100%، بناء
 pnpm dev            # أو: بناء مستمر أثناء التطوير
@@ -86,7 +86,7 @@ docs/              STANDARDS، GOVERNANCE، TOOLING، ADRs، المعمارية�
 ### التحقق من إصدار
 
 ```bash
-gh attestation verify dist-v0.4.3.zip --repo TiMO-Abod/T3
+gh attestation verify dist-v0.4.3.zip --repo TiMO-Abod/Bina
 ```text
 
 ## المساهمة والدعم
@@ -101,5 +101,5 @@ gh attestation verify dist-v0.4.3.zip --repo TiMO-Abod/T3
 
 ## الترخيص
 
-MIT — راجع [LICENSE](LICENSE).
+Apache-2.0 — راجع [LICENSE](LICENSE).
 ````

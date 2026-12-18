@@ -1,26 +1,26 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# T3
+# Bina
 
-[![CI](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/T3/actions/workflows/github-code-scanning/codeql)
+[![CI](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql)
 [![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18318/badge)](https://www.bestpractices.dev/en/projects/18318/gold)
-[![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/T3)](https://api.reuse.software/info/github.com/TiMO-Abod/T3)
-[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TiMO-Abod/T3/coverage/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/T3/blob/main/docs/STANDARDS.md)
-[![npm version](https://img.shields.io/npm/v/@timo-abod/t3?logo=npm)](https://www.npmjs.com/package/@timo-abod/t3)
-[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/t3)](https://www.npmjs.com/package/@timo-abod/t3)
+[![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/Bina)](https://api.reuse.software/info/github.com/TiMO-Abod/Bina)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TiMO-Abod/Bina/coverage/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/Bina/blob/main/docs/STANDARDS.md)
+[![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://www.npmjs.com/package/@timo-abod/bina)
+[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/bina)](https://www.npmjs.com/package/@timo-abod/bina)
 [![pnpm](https://img.shields.io/badge/pnpm-12.29.0-F69220?logo=pnpm)](https://pnpm.io/)
 [![node](https://img.shields.io/node/v/%40timo-abod%2Ft3)](https://nodejs.org/)
 [![Baseline](https://www.bestpractices.dev/projects/18318/baseline)](https://www.bestpractices.dev/projects/18318)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow)](https://www.conventionalcommits.org/)
 [![Keep a Changelog](https://img.shields.io/badge/Keep%20a%20Changelog-1.1.0-purple)](https://keepachangelog.com/en/1.1.0/)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/T3/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/T3)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/Bina/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 Created in [T3 Code](https://t3.codes). Available in
 [العربية](README.ar.md) (English is canonical).
 
-T3 is a TypeScript workspace scaffolded with **pnpm 12**, **Biome 2**, and
+Bina is a TypeScript workspace scaffolded with **pnpm 12**, **Biome 2**, and
 **Node.js 26** (TypeScript type stripping + built-in test runner). Every change
 to `main` goes through a pull request and must pass quality, security, and
 dependency checks.
@@ -33,7 +33,7 @@ dependency checks.
 [Scripts](#scripts) ·
 [Project structure](#project-structure) ·
 [Quality and security](#quality-and-security-defaults) ·
-[Adopting T3](#adopting-t3-in-your-environment) ·
+[Adopting Bina](#adopting-bina-in-your-environment) ·
 [Contributing & Support](#contributing--support)
 
 Deeper reading: [Architecture](docs/ARCHITECTURE.md) ·
@@ -42,7 +42,7 @@ Deeper reading: [Architecture](docs/ARCHITECTURE.md) ·
 [Design-doc template](docs/templates/design-doc.md) ·
 [Release walkthrough](examples/release-0.4.3-walkthrough.md)
 
-## Adopting T3 in your environment
+## Adopting Bina in your environment
 
 Fork or copy the repository, keep the workflows and ruleset, swap `src/` for
 your code. Time-boxed path:
@@ -56,15 +56,15 @@ your code. Time-boxed path:
 ## Install as a package (after publishing)
 
 ```bash
-npm install @timo-abod/t3
+npm install @timo-abod/bina
 ```
 
 Then import it:
 
 ```ts
-import { APP_NAME } from "@timo-abod/t3"
+import { APP_NAME } from "@timo-abod/bina"
 
-console.log(APP_NAME) // "T3"
+console.log(APP_NAME) // "Bina"
 ```
 
 The package is ESM-only (`type: "module"`) with shipped TypeScript
@@ -171,7 +171,7 @@ Release assets are attested. Verify integrity and identity from a machine with
 the `gh` CLI:
 
 ```bash
-gh attestation verify dist-<tag>.zip --repo TiMO-Abod/T3
+gh attestation verify dist-<tag>.zip --repo TiMO-Abod/Bina
 ```
 
 A passing check confirms the asset was built by this repository's release
@@ -190,4 +190,4 @@ described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © TiMO-Abod
+[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) © TiMO-Abod

@@ -3,13 +3,13 @@
 ## How to get help
 
 - **Questions & usage help**: open a discussion in
-  [Q&A](https://github.com/TiMO-Abod/T3/discussions/categories/q-a).
+  [Q&A](https://github.com/TiMO-Abod/Bina/discussions/categories/q-a).
 - **Bug reports**: use the
-  [bug report template](https://github.com/TiMO-Abod/T3/issues/new?template=bug_report.yml).
-- **Feature ideas**: [Ideas](https://github.com/TiMO-Abod/T3/discussions/categories/ideas)
+  [bug report template](https://github.com/TiMO-Abod/Bina/issues/new?template=bug_report.yml).
+- **Feature ideas**: [Ideas](https://github.com/TiMO-Abod/Bina/discussions/categories/ideas)
   (large features start there, then become issues).
 - **Security vulnerabilities**: follow
-  [SECURITY.md](https://github.com/TiMO-Abod/T3/blob/main/SECURITY.md) —
+  [SECURITY.md](https://github.com/TiMO-Abod/Bina/blob/main/SECURITY.md) —
   private reporting only, never a public issue.
 
 ## Response expectations

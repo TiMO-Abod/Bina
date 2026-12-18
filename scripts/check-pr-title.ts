@@ -1,5 +1,5 @@
-// Copyright the T3 contributors.
-// SPDX-License-Identifier: MIT
+// Copyright the Bina contributors.
+// SPDX-License-Identifier: Apache-2.0
 import { COMMIT_FORMAT_HELP, parseConventionalCommit } from "../src/conventional.ts"
 
 const title = (process.env.PR_TITLE ?? process.argv[2] ?? "").trim()

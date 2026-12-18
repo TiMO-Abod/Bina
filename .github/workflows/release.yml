@@ -1,5 +1,5 @@
-# Copyright the T3 contributors.
-# SPDX-License-Identifier: MIT
+# Copyright the Bina contributors.
+# SPDX-License-Identifier: Apache-2.0
 name: Release artifacts
 
 on:
@@ -75,7 +75,7 @@ jobs:
             echo "coverage-summary.json unchanged"
           else
             git commit -m "chore(coverage): update [skip ci]"
-            git push "https://x-access-token:${GH_TOKEN}@github.com/TiMO-Abod/T3" HEAD:coverage --force
+            git push "https://x-access-token:${GH_TOKEN}@github.com/TiMO-Abod/Bina" HEAD:coverage --force
           fi
 
       - name: Generate SBOM (CycloneDX from pnpm-lock.yaml)
@@ -103,7 +103,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
-        run: gh attestation download "$ARTIFACT" --repo TiMO-Abod/T3
+        run: gh attestation download "$ARTIFACT" --repo TiMO-Abod/Bina
 
       - name: Upload artifacts to the release
         if: github.event_name == 'release'
@@ -120,7 +120,7 @@ jobs:
             args+=("$target")
             i=$((i+1))
           done
-          gh release upload "${args[@]}" --repo TiMO-Abod/T3
+          gh release upload "${args[@]}" --repo TiMO-Abod/Bina
 
   publish:
     name: Publish / npm
@@ -194,7 +194,7 @@ jobs:
     permissions:
       packages: write
     env:
-      GHCR: ghcr.io/timo-abod/t3
+      GHCR: ghcr.io/timo-abod/bina
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -223,7 +223,7 @@ jobs:
       - name: Download SBOM and attestation bundles
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download "$TAG" --repo TiMO-Abod/T3 --pattern "sbom.cdx.json" --pattern "*.intoto.jsonl"
+        run: gh release download "$TAG" --repo TiMO-Abod/Bina --pattern "sbom.cdx.json" --pattern "*.intoto.jsonl"
 
       - name: Push OCI artifacts to GHCR
         shell: bash

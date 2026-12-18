@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/TiMO-Abod/T3/security/advisories/new
+    url: https://github.com/TiMO-Abod/Bina/security/advisories/new
     about: Report security issues privately — do not open a public issue.
   - name: Questions and ideas
-    url: https://github.com/TiMO-Abod/T3/discussions
+    url: https://github.com/TiMO-Abod/Bina/discussions
     about: Ask questions or start a discussion.
