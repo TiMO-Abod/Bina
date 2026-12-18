@@ -1,6 +1,6 @@
 {
   "name": "@timo-abod/t3",
-  "version": "0.5.0",
+  "version": "0.4.4",
   "description": "T3 — TiMO-Abod workspace.",
   "type": "module",
   "main": "./dist/index.js",
