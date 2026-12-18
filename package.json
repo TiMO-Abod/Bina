@@ -1,11 +1,11 @@
 {
   "name": "@timo-abod/t3",
   "version": "0.2.2",
-  "description": "T3 — TiMO-Abod workspace.",
+  "description": "T3 \u2014 TiMO-Abod workspace.",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "prepare": "lefthook install",
@@ -22,7 +22,7 @@
     "format:check": "biome format .",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "test:coverage": "node -e \"fs.mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
     "build": "tsc -p tsconfig.build.json",
     "prepublishOnly": "pnpm run verify && pnpm run build"
   },

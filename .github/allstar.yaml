@@ -1,0 +1,10 @@
+# OpenSSF Allstar — continuous GitHub Advanced Security enforcement.
+# Activate by installing the app once: https://github.com/apps/allstar
+# (allow all repositories). Config below is then enforced automatically.
+---
+enabled: true
+policies:
+  action_lock:
+    config_action: fix
+  branch_protection:
+    config_action: fix

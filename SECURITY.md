@@ -43,8 +43,8 @@ maintainer a reasonable window to release a fix before disclosing publicly.
 - `main` protected by ruleset `Protect main`:
   - pull request required (no direct pushes)
   - linear history required; squash merges only
-  - required status checks: `Node / TypeScript (24)`,
-    `Node / TypeScript (26)`, `Actions / actionlint`,
+  - required status checks: `Node / TypeScript (22)`,
+    `Node / TypeScript (24)`, `Node / TypeScript (26)`, `Actions / actionlint`,
     `Actions / zizmor`, `Security / Dependency review`,
     `Analyze (javascript-typescript)`, `Analyze (actions)`
   - CodeQL code scanning merge protection: merges are blocked by error-level
