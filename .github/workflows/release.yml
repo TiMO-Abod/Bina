@@ -231,6 +231,6 @@ jobs:
           echo "${{ github.token }}" | oras login ghcr.io -u "x" --password-stdin
           oras push "$GHCR/sbom:$TAG" --artifact-type "application/vnd.cyclonedx+json" sbom.cdx.json:application/json
           for bundle in ./*.intoto.jsonl; do
-            oras attach "$GHCR/sbom:$TAG" "$bundle:application/vnd.in-toto+json"
+            oras attach "$GHCR/sbom:$TAG" "$bundle" --artifact-type "application/vnd.in-toto+json"
           done
           oras logout ghcr.io
