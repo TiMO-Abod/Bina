@@ -64,6 +64,8 @@ jobs:
           echo "COVERAGE_PCT=$pct" >> "$GITHUB_ENV"
 
       - name: Publish coverage badge to the coverage branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -73,7 +75,7 @@ jobs:
             echo "coverage-summary.json unchanged"
           else
             git commit -m "chore(coverage): update [skip ci]"
-            git push origin HEAD:coverage --force
+            git push "https://x-access-token:${GH_TOKEN}@github.com/TiMO-Abod/T3" HEAD:coverage --force
           fi
 
       - name: Generate SBOM (CycloneDX from pnpm-lock.yaml)
