@@ -124,7 +124,7 @@ jobs:
 
   publish:
     name: Publish / npm
-    if: vars.NPM_PUBLISH == 'true' && (github.event_name == 'release' || github.event_name == 'workflow_dispatch')
+    if: github.event_name == 'release' && vars.NPM_PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: artifacts
