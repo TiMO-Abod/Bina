@@ -139,8 +139,10 @@ the same pull request.
   project's VEX record: it asserts the component advisory does not affect the
   project (dev-only, unresolvable in range) and ships alongside the CycloneDX
   SBOM in every release.
-- Dependabot patch/minor PRs are squash auto-merged once every required check
-  passes (`.github/workflows/dependabot-auto-merge.yml`); grouped updates and
+- Dependabot patch/minor PRs are enabled for auto-merge
+  (`.github/workflows/dependabot-auto-merge.yml`) and squash-merge once every
+  required check passes AND a maintainer approves (the ruleset requires one
+  approving review since two-person activation); grouped updates and
   major bumps stay manual. Renovate is a supported alternative if pnpm catalog support in
   Dependabot is insufficient; do not run both.
 
