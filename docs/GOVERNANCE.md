@@ -2,12 +2,14 @@
 
 ## Roles
 
-| Role       | Who                                       | Access to sensitive resources                                                             |
-| ---------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Maintainer | [TiMO-Abod](https://github.com/TiMO-Abod) | Repository admin, ruleset editor, release publisher (also listed in `.github/CODEOWNERS`) |
+| Role       | Who                                       | Access to sensitive resources                                                                        |
+| ---------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Maintainer | [TiMO-Abod](https://github.com/TiMO-Abod) | Repository admin, ruleset editor, release publisher (also listed in `.github/CODEOWNERS`)            |
+| Maintainer | [TiMO-ViP](https://github.com/TiMO-ViP)   | Write access, code owner, required reviewer for merge approval (also listed in `.github/CODEOWNERS`) |
 
-There are no other collaborators with write access and no bypass actors on any
-ruleset.
+TiMO-ViP is the second maintainer (write access, code owner). The branch
+ruleset requires one approving review for every pull request; Dependabot
+keeps its scheduled automation under the required checks.
 
 Policy: new collaborators always start with the lowest available permissions;
 escalated permissions are granted only after an explicit review of the
