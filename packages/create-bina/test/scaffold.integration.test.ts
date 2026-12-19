@@ -152,6 +152,47 @@ describe("main integration (real tarball, stubbed package manager)", () => {
   })
 })
 
+describe("main edge branches", () => {
+  it("rethrows non-EEXIST mkdir errors", async () => {
+    // cwd points under a FILE path, so mkdir hits ENOTDIR (not EEXIST) —
+    // deterministic and platform-independent.
+    const work = mkdtempSync(join(tmpdir(), "bina-enotdir-"))
+    const blocker = join(work, "blocker")
+    writeFileSync(blocker, "not a directory")
+    const cwd = join(blocker, "sub")
+    const logged: Array<string> = []
+    const d = deps(cwd, ["proj"], stubSpawn, (m) => logged.push(m))
+    d.fetchJson = () => Promise.resolve(FIXTURE_RELEASE)
+    d.fetchBuffer = () => Promise.resolve(FIXTURE_BYTES)
+    await assert.rejects(() => main(d), /ENOTDIR|EEXIST|no such file/i)
+    void logged
+  })
+
+  it("skips optional rewrite files that are absent in the base", async () => {
+    // Base tree without src/index.test.ts: the rewrite loop must continue
+    // past the missing file instead of failing.
+    const work = mkdtempSync(join(tmpdir(), "bina-partial-"))
+    const logs: Array<string> = []
+    const spawn: typeof stubSpawn = (command, args, options) => {
+      if (command === "tar") {
+        const extractDir = args[args.indexOf("-C") + 1] as string
+        const tree = join(extractDir, "Bina-v1.0.0")
+        mkdirSync(join(tree, "src"), { recursive: true })
+        writeFileSync(join(tree, "package.json"), "{}")
+        writeFileSync(join(tree, "src/index.ts"), 'export const APP_NAME = "Bina"\n')
+        writeFileSync(join(tree, "README.md"), "# Bina\n")
+      } else {
+        return { status: 0, stderr: "" }
+      }
+      return { status: 0, stderr: "" }
+    }
+    await main(deps(work, ["proj-x"], spawn, (m) => logs.push(m)))
+    const dest = join(work, "proj-x")
+    assert.equal(existsSync(join(dest, "src/index.ts")), true)
+    assert.equal(existsSync(join(dest, "src/index.test.ts")), false)
+  })
+})
+
 describe("main failure paths", () => {
   it("fails when tar extraction fails", async () => {
     const work = mkdtempSync(join(tmpdir(), "bina-fail-"))
