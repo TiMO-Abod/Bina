@@ -182,19 +182,17 @@ describe("main failure paths", () => {
   })
 
   it("fails on an empty tarball layout", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "bina-empty-"))
-    const tarPath = join(dir, "empty.tar.gz")
-    const tar = spawnSync("tar", ["-czf", tarPath, "-T", "NUL"], { encoding: "utf8" })
-    if (tar.status !== 0) {
-      mkdirSync(join(dir, "nothing"), { recursive: true })
-      const t2 = spawnSync("tar", ["-czf", tarPath, "-C", dir, "nothing"], { encoding: "utf8" })
-      assert.equal(t2.status, 0)
-    }
-    const bytes = readFileSync(tarPath)
-    rmSync(dir, { recursive: true, force: true })
+    // All commands "succeed" but nothing extracts: the extraction directory
+    // stays empty, so main must reject with the tarball-layout error. Fully
+    // platform-independent (no real tar involved).
     const work = mkdtempSync(join(tmpdir(), "bina-fail-"))
-    const d = deps(work, ["proj"], stubSpawn, () => {})
-    d.fetchBuffer = () => Promise.resolve(bytes)
+    const d = deps(
+      work,
+      ["proj"],
+      () => ({ status: 0, stderr: "" }),
+      () => {},
+    )
+    d.fetchBuffer = () => Promise.resolve(Buffer.from("placeholder"))
     await assert.rejects(() => main(d), /Unexpected tarball layout/)
   })
 })

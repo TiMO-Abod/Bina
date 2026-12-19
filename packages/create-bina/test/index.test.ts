@@ -116,8 +116,10 @@ describe("builtOnBadge", () => {
   it("is a shields badge linking the environment", () => {
     const badge = builtOnBadge()
     assert.ok(badge.startsWith("[![Built on Bina]("))
-    assert.ok(badge.includes("img.shields.io/badge/built%20on-Bina"))
-    assert.ok(badge.includes("https://github.com/TiMO-Abod/Bina"))
+    assert.equal(
+      badge,
+      "[![Built on Bina](https://img.shields.io/badge/built%20on-Bina%20Apache--2.0-blue?logo=github)](https://github.com/TiMO-Abod/Bina)",
+    )
   })
 })
 

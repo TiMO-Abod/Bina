@@ -44,7 +44,6 @@ export async function main(deps: Deps): Promise<void> {
     throw new Error("Usage: create-bina <project-name>  (letters, digits, dot, dash, underscore)")
   }
   const dest = resolve(deps.cwd, projectName)
-  if (existsSync(dest)) throw new Error(`Destination exists: ${dest}`)
 
   const baseTag = `v${deps.generatorVersion}`
   deps.log(`Fetching Bina ${baseTag}...`)
@@ -79,8 +78,13 @@ export async function main(deps: Deps): Promise<void> {
   writeFileSync(pkgPath, rewritePackageJson(readFileSync(pkgPath, "utf8"), projectName))
   for (const file of ["src/index.ts", "src/index.test.ts"]) {
     const path = join(dest, file)
-    if (existsSync(path))
-      writeFileSync(path, rewriteAppName(readFileSync(path, "utf8"), projectName))
+    let source: string
+    try {
+      source = readFileSync(path, "utf8")
+    } catch {
+      continue
+    }
+    writeFileSync(path, rewriteAppName(source, projectName))
   }
   const readmePath = join(dest, "README.md")
   writeFileSync(readmePath, rewriteReadme(readFileSync(readmePath, "utf8"), projectName))
