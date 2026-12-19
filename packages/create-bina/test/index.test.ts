@@ -1,7 +1,7 @@
 // Copyright the Bina contributors.
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict"
-import { spawnSync } from "node:child_process"
+import type { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -175,12 +175,29 @@ describe("main (orchestration with injected dependencies)", () => {
   it("fails when the destination exists", async () => {
     const work = mkdtempSync(join(tmpdir(), "bina-dup-"))
     mkdirSync(join(work, "proj"), { recursive: true })
+    const spawnStub: typeof spawnSync = (command, args, options) => {
+      if (command === "tar") {
+        const extractDir = args[args.indexOf("-C") + 1] as string
+        mkdirSync(join(extractDir, "Bina-v1.0.0", "src"), { recursive: true })
+        writeFileSync(join(extractDir, "Bina-v1.0.0", "package.json"), "{}")
+        writeFileSync(
+          join(extractDir, "Bina-v1.0.0", "src/index.ts"),
+          'export const APP_NAME = "Bina"\n',
+        )
+        writeFileSync(
+          join(extractDir, "Bina-v1.0.0", "src/index.test.ts"),
+          'assert.equal(APP_NAME, "Bina")\n',
+        )
+        writeFileSync(join(extractDir, "Bina-v1.0.0", "README.md"), "# Bina\n")
+      }
+      return { status: 0, stderr: "" }
+    }
     await assert.rejects(
       () =>
         main({
           fetchJson: () => Promise.resolve({ tarballUrl: "x", commit: "abc" }),
           fetchBuffer: () => Promise.resolve(Buffer.from("placeholder")),
-          spawn: spawnSyncStub,
+          spawn: spawnStub,
           cwd: work,
           argv: ["proj"],
           log: () => {},
