@@ -1,7 +1,7 @@
 {
   "name": "@timo-abod/bina",
-  "version": "1.0.0",
-  "description": "Bina \u2014 TiMO-Abod workspace.",
+  "version": "2.0.0",
+  "description": "Bina — TiMO-Abod workspace.",
   "type": "module",
   "main": "./dist/index.js",
   "packageManager": "pnpm@12.29.0",

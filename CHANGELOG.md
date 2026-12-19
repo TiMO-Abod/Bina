@@ -5,6 +5,47 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0](https://github.com/TiMO-Abod/Bina/compare/bina-v1.0.0...bina-v2.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename to Bina, relicense Apache-2.0 ([#68](https://github.com/TiMO-Abod/Bina/issues/68))
+
+### Features
+
+* **coverage:** self-hosted coverage badge from release assets ([#38](https://github.com/TiMO-Abod/Bina/issues/38)) ([7634413](https://github.com/TiMO-Abod/Bina/commit/76344133839d0cb3cfc154269e96f63c6f554f29))
+* **create-bina:** scaffold the Bina environment ([#71](https://github.com/TiMO-Abod/Bina/issues/71)) ([2d4e713](https://github.com/TiMO-Abod/Bina/commit/2d4e71322a2a3beab659f9d514fe47608866e64a))
+* **governance:** activate two-person review with TiMO-ViP ([#62](https://github.com/TiMO-Abod/Bina/issues/62)) ([88347eb](https://github.com/TiMO-Abod/Bina/commit/88347eb470231bbfc514156303ad8f80ab964326))
+* **governance:** multi-ecosystem package-manager policy ([#56](https://github.com/TiMO-Abod/Bina/issues/56)) ([061f040](https://github.com/TiMO-Abod/Bina/commit/061f0406313c518e4d9322e39a9ed3035b64cb38))
+* **npm:** prepare scoped package with trusted publishing ([#22](https://github.com/TiMO-Abod/Bina/issues/22)) ([369bec6](https://github.com/TiMO-Abod/Bina/commit/369bec650021a3f5ab8a6b7600b35cf0c0caf212))
+* **release:** OCI SBOM job runs on dispatch ([#49](https://github.com/TiMO-Abod/Bina/issues/49)) ([9712567](https://github.com/TiMO-Abod/Bina/commit/9712567d7e150151429779a31cc3a2ae6ae5f9b2))
+* **release:** publish SBOM + attestations to GHCR ([#41](https://github.com/TiMO-Abod/Bina/issues/41)) ([37f8616](https://github.com/TiMO-Abod/Bina/commit/37f8616ebccc8d2098a4e98a4983ff059c8d158f))
+* rename to Bina, relicense Apache-2.0 ([#68](https://github.com/TiMO-Abod/Bina/issues/68)) ([9a3d4ea](https://github.com/TiMO-Abod/Bina/commit/9a3d4ea7a75c68ecaef7c13b6770c8782337a08b))
+* **test:** property-based tests and OSV scanning ([#7](https://github.com/TiMO-Abod/Bina/issues/7)) ([aa86895](https://github.com/TiMO-Abod/Bina/commit/aa86895685be534d59a358246fe2bd2c97b44540))
+
+
+### Bug Fixes
+
+* **biome:** skip CHANGELOG formatting for release-please ([#12](https://github.com/TiMO-Abod/Bina/issues/12)) ([50ad18f](https://github.com/TiMO-Abod/Bina/commit/50ad18f63a7d709a8e31ac0a95ded2b4fb4e1024))
+* **ci:** remove codecov upload (self-hosted badge covers it) ([#46](https://github.com/TiMO-Abod/Bina/issues/46)) ([f5fd9ec](https://github.com/TiMO-Abod/Bina/commit/f5fd9ecb71f17c378a895bb93cff141eef37969a))
+* **coverage:** authenticate branch push with token url ([#43](https://github.com/TiMO-Abod/Bina/issues/43)) ([9cbafe9](https://github.com/TiMO-Abod/Bina/commit/9cbafe99be78a4ef988c690da4b05d8fd5012909))
+* **coverage:** serve badge from raw coverage branch (shields-safe) ([#42](https://github.com/TiMO-Abod/Bina/issues/42)) ([ca10e95](https://github.com/TiMO-Abod/Bina/commit/ca10e9526558b951ead704cf3f735f090f585a1a))
+* **docs:** exclude CHANGELOG.md from markdownlint ([#14](https://github.com/TiMO-Abod/Bina/issues/14)) ([65de891](https://github.com/TiMO-Abod/Bina/commit/65de891f5263d5fc731402c595c2dd7478e363a0))
+* **docs:** replace dead pnpm 12 blog link ([#36](https://github.com/TiMO-Abod/Bina/issues/36)) ([c15699d](https://github.com/TiMO-Abod/Bina/commit/c15699dcc0075b1e3e4c09bf5cff1edd720843dd))
+* **governance:** release-tag pinning, shrinkwrap rejection, publishing docs ([#57](https://github.com/TiMO-Abod/Bina/issues/57)) ([4188d25](https://github.com/TiMO-Abod/Bina/commit/4188d2584a262b1208fafcda8b1c9751a77ef226))
+* **license:** add LICENSES/MIT.txt for REUSE compliance ([#27](https://github.com/TiMO-Abod/Bina/issues/27)) ([a879656](https://github.com/TiMO-Abod/Bina/commit/a87965656a90dec33af3f36ae61819e2f1b2499c))
+* **npm:** scope publish job to releases; dispatch uses next ([#44](https://github.com/TiMO-Abod/Bina/issues/44)) ([e9cf2f5](https://github.com/TiMO-Abod/Bina/commit/e9cf2f50aedd58eb2868271755cfc9c0dd7a0521))
+* **package:** main entrypoint + usage docs (stability 0.4.2) ([#59](https://github.com/TiMO-Abod/Bina/issues/59)) ([64073a5](https://github.com/TiMO-Abod/Bina/commit/64073a5c23ac436a1841e00bd13a30cfb32cbdaa))
+* **release:** anchor oras checksum grep to tarball filename ([#51](https://github.com/TiMO-Abod/Bina/issues/51)) ([270c7ba](https://github.com/TiMO-Abod/Bina/commit/270c7bac827ef034582900e942ad0a751e18df9a))
+* **release:** checkout in OCI job for version resolution ([#50](https://github.com/TiMO-Abod/Bina/issues/50)) ([8dc1fc6](https://github.com/TiMO-Abod/Bina/commit/8dc1fc6c8dc832785de13197cf5b4601cb9abca6))
+* **release:** name attestation bundles for signed-releases detection ([#32](https://github.com/TiMO-Abod/Bina/issues/32)) ([739cb63](https://github.com/TiMO-Abod/Bina/commit/739cb63578d22577c4db30d38ffc7be804fee7d7))
+* **release:** oras attach requires --artifact-type flag ([#53](https://github.com/TiMO-Abod/Bina/issues/53)) ([d5d60f3](https://github.com/TiMO-Abod/Bina/commit/d5d60f30af0ffdea33946a720d2d9491ff89304f))
+* **release:** robust bundle upload and dispatchable npm publish ([#30](https://github.com/TiMO-Abod/Bina/issues/30)) ([36b5605](https://github.com/TiMO-Abod/Bina/commit/36b560546a243949ed167cc54e83640ef4410ab1))
+* **release:** save oras tarball with upstream filename ([#52](https://github.com/TiMO-Abod/Bina/issues/52)) ([bae2879](https://github.com/TiMO-Abod/Bina/commit/bae287966ddc36b5ae6b4c91ed93809a5acc2970))
+* **release:** upload attestation bundles as release assets ([#26](https://github.com/TiMO-Abod/Bina/issues/26)) ([9e2cf31](https://github.com/TiMO-Abod/Bina/commit/9e2cf31564bdcc5f41c7ffd6b559c0d23fa9e62f))
+* **release:** verify oras tarball against upstream checksums ([#47](https://github.com/TiMO-Abod/Bina/issues/47)) ([a0463e3](https://github.com/TiMO-Abod/Bina/commit/a0463e3523638c5f78570fb8d3f8639b2ddca4ea))
+
 ## [1.0.0](https://github.com/TiMO-Abod/Bina/compare/v0.4.3...v1.0.0) (2026-12-18)
 
 
