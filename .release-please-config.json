@@ -1,10 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "release-type": "node",
-  "include-component-in-tag": false,
-  "pull-request-title-pattern": "chore(release): ${version}",
   "packages": {
-    ".": {}
-  },
-  "initial-version": "0.1.0"
+    ".": {
+      "release-type": "node",
+      "component": "bina",
+      "package-name": "bina"
+    },
+    "packages/create-bina": {
+      "release-type": "node",
+      "component": "create-bina",
+      "package-name": "@timo-abod/create-bina",
+      "extra-files": []
+    }
+  }
 }
