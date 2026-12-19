@@ -95,7 +95,7 @@ export async function main(deps: Deps): Promise<void> {
     generatorVersion: deps.generatorVersion,
     generatedAt: deps.now(),
   })
-  writeFileSync(join(dest, "bina.json"), JSON.stringify(manifest, null, 2) + "\n")
+  writeFileSync(join(dest, "bina.json"), `${JSON.stringify(manifest, null, 2)}\n`)
 
   deps.log("Installing dependencies (this also installs the Git hooks)...")
   const install = deps.spawn("pnpm", ["install"], { cwd: dest, encoding: "utf8" })

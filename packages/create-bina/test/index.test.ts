@@ -1,6 +1,10 @@
 // Copyright the Bina contributors.
 // SPDX-License-Identifier: Apache-2.0
 import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { mkdirSync, mkdtempSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { describe, it } from "node:test"
 import { main } from "../src/index.ts"
 import {
@@ -177,8 +181,6 @@ describe("main (orchestration with injected dependencies)", () => {
     )
   })
 })
-
-import { spawnSync } from "node:child_process"
 
 function spawnSyncStub(): { status: number; stderr: string } {
   return { status: 0, stderr: "" }
