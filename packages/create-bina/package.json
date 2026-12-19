@@ -1,6 +1,6 @@
 {
   "name": "@timo-abod/create-bina",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Scaffold a Bina environment: the governed TypeScript workspace, ready for development.",
   "type": "module",
   "bin": {
