@@ -176,7 +176,17 @@ describe("main (orchestration with injected dependencies)", () => {
     const work = mkdtempSync(join(tmpdir(), "bina-dup-"))
     mkdirSync(join(work, "proj"), { recursive: true })
     await assert.rejects(
-      () => main(deps(work, ["proj"], stubSpawn, () => {}) as Parameters<typeof main>[0]),
+      () =>
+        main({
+          fetchJson: () => Promise.resolve({ tarballUrl: "x", commit: "abc" }),
+          fetchBuffer: () => Promise.resolve(Buffer.from("placeholder")),
+          spawn: spawnSyncStub,
+          cwd: work,
+          argv: ["proj"],
+          log: () => {},
+          generatorVersion: "1.0.0",
+          now: () => "",
+        }),
       /Destination exists/,
     )
   })
