@@ -1,6 +1,14 @@
 <!-- Copyright the Bina contributors. SPDX-License-Identifier: Apache-2.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bina">
   <title>Bina</title>
-  <rect width="64" height="64" rx="14" fill="#dc2626"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">T</text>
+  <defs>
+    <clipPath id="r">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#C43B2F"/>
+    <rect x="0" y="48" width="64" height="16" fill="#A92F25"/>
+    <path fill="#FFFFFF" d="M20 16h14c7.2 0 12 3.8 12 9.5 0 3.8-1.9 6.6-5.2 8 4.2 1.2 6.8 4.5 6.8 9 0 6.4-5 10.5-12.8 10.5H20V16zm8 7v7.5h5.2c3.2 0 5-1.4 5-3.8S36.4 23 33.2 23H28zm0 14v9h6c3.6 0 5.6-1.6 5.6-4.6S37.6 37 34 37h-6z"/>
+  </g>
 </svg>
