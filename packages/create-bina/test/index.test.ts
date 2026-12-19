@@ -169,17 +169,10 @@ describe("main (orchestration with injected dependencies)", () => {
     )
   })
   it("fails when the destination exists", async () => {
+    const work = mkdtempSync(join(tmpdir(), "bina-dup-"))
+    mkdirSync(join(work, "proj"), { recursive: true })
     await assert.rejects(
-      () =>
-        main({
-          fetch: fetch,
-          spawn: spawnSyncStub,
-          cwd: ".",
-          argv: ["node_modules"],
-          log: () => {},
-          generatorVersion: "9.9.9",
-          now: () => "",
-        }),
+      () => main(deps(work, ["proj"], stubSpawn, () => {}) as Parameters<typeof main>[0]),
       /Destination exists/,
     )
   })
