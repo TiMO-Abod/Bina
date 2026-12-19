@@ -10,7 +10,7 @@
 [![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://www.npmjs.com/package/@timo-abod/bina)
 [![npm downloads](https://img.shields.io/npm/dm/@timo-abod/bina)](https://www.npmjs.com/package/@timo-abod/bina)
 [![pnpm](https://img.shields.io/badge/pnpm-12.29.0-F69220?logo=pnpm)](https://pnpm.io/)
-[![node](https://img.shields.io/node/v/%40timo-abod%2Ft3)](https://nodejs.org/)
+[![node](https://img.shields.io/node/v/%40timo-abod%2Fbina)](https://nodejs.org/)
 [![Baseline](https://www.bestpractices.dev/projects/18368/baseline)](https://www.bestpractices.dev/projects/18368)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow)](https://www.conventionalcommits.org/)
 [![Keep a Changelog](https://img.shields.io/badge/Keep%20a%20Changelog-1.1.0-purple)](https://keepachangelog.com/en/1.1.0/)

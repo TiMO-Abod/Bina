@@ -3,12 +3,18 @@
 
 [![CI](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/TiMO-Abod/Bina/actions/workflows/github-code-scanning/codeql)
-[![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18368/badge)](https://www.bestpractices.dev/en/projects/18318/gold)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/Bina/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina)
+[![OpenSSF Best Practices Gold](https://www.bestpractices.dev/projects/18368/badge)](https://www.bestpractices.dev/en/projects/18368)
 [![REUSE status](https://api.reuse.software/badge/github.com/TiMO-Abod/Bina)](https://api.reuse.software/info/github.com/TiMO-Abod/Bina)
-[![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://img.shields.io/npm/v/@timo-abod/bina)
-[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/bina)](https://img.shields.io/npm/dm/@timo-abod/bina)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TiMO-Abod/Bina/coverage/coverage-summary.json&cacheSeconds=3600)](https://github.com/TiMO-Abod/Bina/blob/main/docs/STANDARDS.md)
+[![npm version](https://img.shields.io/npm/v/@timo-abod/bina?logo=npm)](https://www.npmjs.com/package/@timo-abod/bina)
+[![npm downloads](https://img.shields.io/npm/dm/@timo-abod/bina)](https://www.npmjs.com/package/@timo-abod/bina)
+[![pnpm](https://img.shields.io/badge/pnpm-12.29.0-F69220?logo=pnpm)](https://pnpm.io/)
+[![node](https://img.shields.io/node/v/%40timo-abod%2Fbina)](https://nodejs.org/)
+[![Baseline](https://www.bestpractices.dev/projects/18368/baseline)](https://www.bestpractices.dev/projects/18368)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow)](https://www.conventionalcommits.org/)
+[![Keep a Changelog](https://img.shields.io/badge/Keep%20a%20Changelog-1.1.0-purple)](https://keepachangelog.com/en/1.1.0/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TiMO-Abod/Bina/badge)](https://scorecard.dev/viewer/?uri=github.com/TiMO-Abod/Bina)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 مساحة عمل TypeScript محكومة الحوكمة من TiMO-Abod: تدمج جودة الإسهام، وأمن سلسلة التوريد، وأتمتة الإصدار في سير عمل واحد قابل لإعادة الإنتاج، وتثبت كل ادعاء بأدلة CI.
 

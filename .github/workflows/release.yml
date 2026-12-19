@@ -131,6 +131,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -144,7 +146,17 @@ jobs:
           cache: false
           require-lockfile: true
 
+      - name: Resolve publish directory
+        shell: bash
+        run: |
+          case "$TAG" in
+            create-bina-*) echo "PUBLISH_DIR=packages/create-bina" >> "$GITHUB_ENV" ;;
+            *) echo "PUBLISH_DIR=." >> "$GITHUB_ENV" ;;
+          esac
+          echo "publish dir: ${PUBLISH_DIR:-.} (tag: $TAG)"
+
       - name: Stage publish to npm with provenance
+        working-directory: ${{ env.PUBLISH_DIR }}
         run: npm stage publish --provenance --access public --tag latest
 
   publish-next:
@@ -195,6 +207,7 @@ jobs:
       packages: write
     env:
       GHCR: ghcr.io/timo-abod/bina
+      TAG: ${{ github.event.release.tag_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
