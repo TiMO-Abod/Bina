@@ -13,8 +13,9 @@ work is tracked in [CHANGELOG.md](../CHANGELOG.md); decisions in
   Publishing (OIDC), a `next` prerelease channel.
 - Governance: two maintainers (TiMO-Abod, TiMO-ViP) with an enforced
   approving-review ruleset, CODEOWNERS, DCO, SSH signing.
-- OpenSSF Best Practices **Gold** badge; Scorecard, OSV-Scanner, CodeQL,
-  Dependency Review running continuously.
+- OpenSSF Best Practices entry 18368 (Passing achieved; Gold data entered,
+  level recalculation pending upstream issue #3177); Scorecard, OSV-Scanner,
+  CodeQL and Dependency Review running continuously. REUSE compliant.
 - Multi-ecosystem package-manager policy with CI enforcement and dormant
   templates for Python (uv), Rust (cargo), Go (go modules).
 
@@ -24,6 +25,8 @@ work is tracked in [CHANGELOG.md](../CHANGELOG.md); decisions in
   a curated resources list, a design-document template, and an examples
   walkthrough of a complete release.
 - Arabic-language README (`README.ar.md`) with the English version canonical.
+- npm publishing for `bina 2.0.0` and the first publish of `create-bina`
+  (Trusted Publisher setup — see [HANDOFF.md](HANDOFF.md)).
 
 ## Next
 

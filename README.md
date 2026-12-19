@@ -27,7 +27,7 @@ dependency checks.
 
 ## Contents
 
-[Install](#install-as-a-package-after-publishing) ·
+[Install](#install-as-a-package) ·
 [Requirements](#requirements) ·
 [Quick start](#quick-start) ·
 [Scripts](#scripts) ·
@@ -40,7 +40,8 @@ Deeper reading: [Architecture](docs/ARCHITECTURE.md) ·
 [Glossary](docs/GLOSSARY.md) · [Roadmap](ROADMAP.md) ·
 [Resources](docs/RESOURCES.md) · [ADRs](docs/adr/) ·
 [Design-doc template](docs/templates/design-doc.md) ·
-[Release walkthrough](examples/release-0.4.3-walkthrough.md)
+[Release walkthrough](examples/release-0.4.3-walkthrough.md) ·
+**Current state and handoff: [HANDOFF.md](HANDOFF.md)**
 
 ## Adopting Bina in your environment
 
@@ -53,7 +54,11 @@ your code. Time-boxed path:
 | Medium (~1 day) | Register the Trusted Publisher on npmjs, set `NPM_PUBLISH=true`, configure branch protection, add your second maintainer to `.github/CODEOWNERS` and the ruleset review count.                                                                |
 | Long (a week)   | Activate the dormant templates you need (see [STANDARDS.md](docs/STANDARDS.md) "Multi-ecosystem package managers"), run the [release walkthrough](examples/release-0.4.3-walkthrough.md) once end to end, and record your deviations as ADRs. |
 
-## Install as a package (after publishing)
+## Install as a package
+
+> **Status (2026-12-19):** `1.0.0` is live on npm; `2.0.0` and `create-bina`
+> have GitHub releases but their npm publish jobs need Trusted Publisher setup.
+> See [HANDOFF.md](HANDOFF.md) for the exact current state and next steps.
 
 ```bash
 npm install @timo-abod/bina
