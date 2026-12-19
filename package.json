@@ -1,7 +1,7 @@
 {
   "name": "@timo-abod/bina",
   "version": "1.0.0",
-  "description": "Bina — TiMO-Abod workspace.",
+  "description": "Bina \u2014 TiMO-Abod workspace.",
   "type": "module",
   "main": "./dist/index.js",
   "packageManager": "pnpm@12.29.0",
@@ -23,8 +23,8 @@
     "format:check": "biome format .",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "test:coverage": "node -e \"fs.mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
-    "build": "tsc -p tsconfig.build.json",
+    "test:coverage": "node -e \"fs.mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-coverage-include=\"src/**/*.ts\" --test-coverage-include=\"packages/*/src/**/*.ts\" --test-coverage-exclude=\"packages/create-bina/src/cli.ts\" --test-coverage-exclude=\"src/**/*.test.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100",
+    "build": "tsc -p tsconfig.build.json && pnpm -F @timo-abod/create-bina build",
     "prepublishOnly": "pnpm run verify && pnpm run build"
   },
   "devDependencies": {

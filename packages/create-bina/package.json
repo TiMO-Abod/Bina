@@ -1,0 +1,37 @@
+{
+  "name": "@timo-abod/create-bina",
+  "version": "1.0.0",
+  "description": "Scaffold a Bina environment: the governed TypeScript workspace, ready for development.",
+  "type": "module",
+  "bin": {
+    "create-bina": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm run build"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TiMO-Abod/Bina.git",
+    "directory": "packages/create-bina"
+  },
+  "bugs": {
+    "url": "https://github.com/TiMO-Abod/Bina/issues"
+  },
+  "homepage": "https://github.com/TiMO-Abod/Bina#readme",
+  "keywords": [
+    "scaffold",
+    "environment",
+    "openssf",
+    "supply-chain",
+    "bina"
+  ],
+  "author": "TiMO-Abod"
+}
