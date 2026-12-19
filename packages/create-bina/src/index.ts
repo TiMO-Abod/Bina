@@ -8,7 +8,6 @@ import type { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import {
   cpSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,

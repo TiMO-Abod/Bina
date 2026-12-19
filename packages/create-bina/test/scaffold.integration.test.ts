@@ -16,8 +16,6 @@ import { join } from "node:path"
 import { before, describe, it } from "node:test"
 import { main } from "../src/index.ts"
 
-const ROOT = join(tmpdir(), "bina-integration-" + String(process.pid))
-
 /** Creates a realistic base tarball via the system tar. */
 function makeFixtureTarball(tag: string): Buffer {
   const dir = mkdtempSync(join(tmpdir(), "bina-fixture-"))
@@ -65,10 +63,6 @@ function stubSpawn(
 ): { status: number; stderr: string } {
   if (command === "tar") return spawnSync(command, args, options)
   return { status: 0, stderr: "" }
-}
-
-function failingSpawn(): { status: number; stderr: string } {
-  return { status: 1, stderr: "boom" }
 }
 
 function deps(cwd: string, argv: string[], spawnImpl: typeof stubSpawn, log: (m: string) => void) {
@@ -173,7 +167,7 @@ describe("main edge branches", () => {
     // past the missing file instead of failing.
     const work = mkdtempSync(join(tmpdir(), "bina-partial-"))
     const logs: Array<string> = []
-    const spawn: typeof stubSpawn = (command, args, options) => {
+    const spawn: typeof stubSpawn = (command, args) => {
       if (command === "tar") {
         const extractDir = args[args.indexOf("-C") + 1] as string
         const tree = join(extractDir, "Bina-v1.0.0")
@@ -213,8 +207,8 @@ describe("main failure paths", () => {
   it("fails when pnpm install fails", async () => {
     const work = mkdtempSync(join(tmpdir(), "bina-fail-"))
     let calls = 0
-    const spawn: typeof stubSpawn = (command, args, options) => {
-      if (command === "tar") return spawnSync(command, args, options)
+    const spawn: typeof stubSpawn = (command, args) => {
+      if (command === "tar") return spawnSync(command, args, { encoding: "utf8" })
       calls++
       return { status: 1, stderr: "install went sideways" }
     }

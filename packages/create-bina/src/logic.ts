@@ -29,7 +29,7 @@ export function shouldExtract(memberPath: string): boolean {
   if (normalized.endsWith("/") || normalized === "") return false
   return !SKIP_PATHS.some((skip) => {
     const base = skip.replace(/\/$/, "")
-    return normalized === base || normalized.startsWith(base + "/")
+    return normalized === base || normalized.startsWith(`${base}/`)
   })
 }
 
@@ -45,7 +45,7 @@ export function rewritePackageJson(raw: string, projectName: string): string {
     description: `${projectName} — built on the Bina environment.`,
     scripts,
   } as ScaffoldPackageJson
-  return JSON.stringify(next, null, 2) + "\n"
+  return `${JSON.stringify(next, null, 2)}\n`
 }
 
 /** Rewrites the APP_NAME export so the new project carries its own name. */

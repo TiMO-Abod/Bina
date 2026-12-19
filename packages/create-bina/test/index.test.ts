@@ -64,7 +64,7 @@ describe("rewritePackageJson", () => {
   it("rewrites the description and drops the prepare hook", () => {
     assert.equal(out.description, "my-app — built on the Bina environment.")
     assert.equal("prepare" in out.scripts, false)
-    assert.equal(out.scripts["build"], "tsc")
+    assert.equal(out.scripts.build, "tsc")
   })
   it("creates empty scripts when the manifest has none", () => {
     const out = JSON.parse(rewritePackageJson('{"name":"x","version":"1.0.0"}', "proj"))
@@ -175,7 +175,7 @@ describe("main (orchestration with injected dependencies)", () => {
   it("fails when the destination exists", async () => {
     const work = mkdtempSync(join(tmpdir(), "bina-dup-"))
     mkdirSync(join(work, "proj"), { recursive: true })
-    const spawnStub: typeof spawnSync = (command, args, options) => {
+    const spawnStub: typeof spawnSync = (command, args) => {
       if (command === "tar") {
         const extractDir = args[args.indexOf("-C") + 1] as string
         mkdirSync(join(extractDir, "Bina-v1.0.0", "src"), { recursive: true })
@@ -211,10 +211,6 @@ describe("main (orchestration with injected dependencies)", () => {
 
 function spawnSyncStub(): { status: number; stderr: string } {
   return { status: 0, stderr: "" }
-}
-
-function okFetch404(): Promise<{ ok: boolean; status: number; json: () => Promise<unknown> }> {
-  return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({}) })
 }
 
 void fetch
