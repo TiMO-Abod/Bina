@@ -66,7 +66,14 @@ export async function main(deps: Deps): Promise<void> {
   if (!topLevel) throw new Error("Unexpected tarball layout (no top-level directory)")
   const sourceRoot = join(extractDir, topLevel)
 
-  mkdirSync(dest, { recursive: true })
+  try {
+    mkdirSync(dest)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      throw new Error(`Destination exists: ${dest}`)
+    }
+    throw error
+  }
   for (const entry of readdirSync(sourceRoot)) {
     if (!shouldExtract(entry)) continue
     cpSync(join(sourceRoot, entry), join(dest, entry), { recursive: true })
