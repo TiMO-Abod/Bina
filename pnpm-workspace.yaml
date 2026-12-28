@@ -5,14 +5,14 @@ packages:
 # Single source of truth for dependency versions across the workspace.
 # `pnpm add` writes new dependencies here automatically.
 catalog:
-  "@biomejs/biome": "2.6.10"
+  "@biomejs/biome": "2.6.11"
   "@types/node": "26.6.12"
   cspell: "10.7.0"
-  fast-check: "4.11.0"
-  knip: "6.55.0"
-  lefthook: "2.3.2"
-  markdownlint-cli2: "0.24.2"
-  typescript: "7.0.2"
+  fast-check: "5.0.1"
+  knip: "6.57.0"
+  lefthook: "2.3.3"
+  markdownlint-cli2: "0.25.0"
+  typescript: "7.1.2"
 
 # pnpm 12: adding a version outside the catalog is an error; all workspace
 # packages consume catalog versions through "catalog:".
